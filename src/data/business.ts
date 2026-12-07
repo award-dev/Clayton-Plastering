@@ -11,7 +11,7 @@ export const business = {
   legalName: "Clayton Plastering & Tuckpointing, LLC",
   // Brand line, written for this preview. The founding year is in dispute (see below), so we lean on the generation count instead.
   brandLine: "Est. six generations ago",
-  // Source: Aaron (Elward AI Dev), Nov 2026. The current website still says "5th generation".
+  // Source: Aaron (Elward Digital Co.), Nov 2026. The current website still says "5th generation".
   generation: 6,
   // Source: website, BBB, Facebook ("Mobile"), Google.
   phone: "(314) 726-6359",
@@ -81,8 +81,8 @@ export function smsHref(body?: string) {
 }
 
 export const preview = {
-  studio: "Elward AI Dev LLC",
+  studio: "Elward Digital Co. LLC",
   year: 2026,
   disclaimer:
-    "Concept preview by Elward AI Dev LLC, made for review by Clayton Plastering & Tuckpointing. Not the official Clayton Plastering & Tuckpointing website. Photos and clips are from Clayton Plastering & Tuckpointing's own website and Facebook page and will be removed on request. Reviews are quoted exactly as posted on Facebook.",
+    "Concept preview by Elward Digital Co. LLC, made for review by Clayton Plastering & Tuckpointing. Not the official Clayton Plastering & Tuckpointing website. Photos and clips are from Clayton Plastering & Tuckpointing's own website and Facebook page and will be removed on request. Reviews are quoted exactly as posted on Facebook.",
 };
