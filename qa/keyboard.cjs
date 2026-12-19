@@ -38,8 +38,10 @@ const { chromium } = require("playwright");
       stops.push(info);
     }
     const bad = stops.filter((s) => !s.visibleFocus || s.obscured);
-    const small = stops.filter((s) => s.tag !== "INPUT" && (s.w < 44 || s.h < 44) && s.w > 0);
-    console.log(`\n${vp.width}px: ${stops.length} tab stops, ${bad.length} without visible/unobscured focus, ${small.length} under 44px`);
+    // 44px on touch widths; from 1024px up (mouse), 32px, still above WCAG 2.5.8's 24px.
+    const min = vp.width >= 1024 ? 32 : 44;
+    const small = stops.filter((s) => s.tag !== "INPUT" && (s.w < min || s.h < min) && s.w > 0);
+    console.log(`\n${vp.width}px: ${stops.length} tab stops, ${bad.length} without visible/unobscured focus, ${small.length} under ${min}px`);
     bad.forEach((s) => console.log("  FOCUS", s));
     small.forEach((s) => console.log("  SMALL", s.tag, s.label, s.w + "x" + s.h));
     if (vp.width === 1280) console.log("  order:", stops.slice(0, 40).map((s) => s.label).join(" | "));

@@ -180,7 +180,8 @@ Every `TODO(client)` in `src/data/` shows on the page as an "Owner to confirm" p
 
 - axe-core (WCAG 2.2 AA + best practice), all 30 pages in the sitemap × 375px and 1280px: **0 violations**.
 - SEO crawl of all 30 pages: every internal link returns 200; one h1 per page; titles 62 characters or fewer; no duplicate titles or descriptions; canonicals correct; JSON-LD parses; no images without alt; no sideways scroll at 320px.
-- Keyboard (homepage): 100 tab stops at 1280px and 96 at 375px. All have a visible focus outline, none are hidden, all targets 44px or more (short town names like "Ladue" were widened to 44px). Reflow OK at 320px and 640px.
+- Keyboard (homepage): 100 tab stops at 1280px and 96 at 375px. All have a visible focus outline and none are hidden. Targets are 44px or more on phones and tablets; from 1024px up the footer link rows are 36px (above the 24px WCAG 2.2 minimum). Short town names like "Ladue" were widened to 44px. Reflow OK at 320px and 640px.
+- Footer rebuilt to be compact: brand, contact, services and towns in one row on desktop, two columns on phones. Height went from 1,115px to 574px at 1280 and from 2,623px to 1,434px at 375.
 - Lighthouse mobile, preview mode: Performance 94 (/), 96 (/services/tuckpointing), 95 (/areas/kirkwood-mo); Accessibility 100 and Best Practices 100 on all three; CLS 0. SEO 69 only because of the intended noindex. With the launch switch on, SEO is 100.
 - Word counts: service pages 517–809, town pages 426–517.
 
