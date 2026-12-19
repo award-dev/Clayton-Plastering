@@ -8,10 +8,11 @@ import { PhoneIcon } from "./Icons";
 import { MobileMenu } from "./MobileMenu";
 
 export const nav = [
-  { href: "/#services", label: "Services" },
+  { href: "/services", label: "Services" },
   { href: "/#craft", label: "The craft" },
   { href: "/#family", label: "Our family" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/areas", label: "Areas" },
   { href: "/contact", label: "Contact" },
 ];
 

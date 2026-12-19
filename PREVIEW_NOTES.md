@@ -37,7 +37,7 @@ Source: the intake form in the command center, signed off by Sandra. Where it di
 3. Who "T. Dalton" in the 1973 ad is, if they'd like him named.
 4. Yelp page link (the intake says they have Yelp reviews).
 5. Google reviews: review count, plus 2–3 reviews to feature (needs a signed-in Google view, or the family can send them).
-6. Jesse to read the craft notes and correct anything that isn't how Clayton does it.
+6. Jesse to read the craft notes, the 8 service pages and the 14 town pages, and correct anything that isn't how Clayton does it.
 7. Older items still open: who's in the old crew photo; the Park Royal ballroom details and OK to name the building; the raking-light hallway story; Privacy/Terms/Accessibility drafts for owner review.
 
 **Quote form: needed before launch**
@@ -49,6 +49,41 @@ The form at `/contact` posts to `/api/quote`, which emails the request and photo
 - `QUOTE_FROM`: a sender on a domain verified in Resend (e.g. `estimates@<their domain>`). Needs the launch domain's DNS.
 
 Photos are shrunk in the browser to 1600px JPEGs: 5 at most, 4 MB total. The form has a hidden honeypot field for spam.
+
+## Service and town pages, 19 Dec 2026
+
+22 new pages, built so each one can rank for its own search ("tuckpointing St. Louis", "plaster repair Kirkwood") without reading as a thin copy of the others.
+
+- **8 service pages** at `/services/<slug>`: plaster-repair, ornamental-plaster, historic-plaster-restoration, tuckpointing, masonry-repair, stucco, eifs, waterproofing-caulking. Each has: when to call, what we do, how it's done right (3 steps), real job photos for that service, FAQs, links to all 14 towns and to related services. Plaster repair, historic plaster and stucco also quote a real review, word for word. Copy is in `src/data/servicePages.ts`. **Jesse should read all of it** (TODO(client) at the top of the file).
+- **14 town pages** at `/areas/<slug>`, one for every town on the intake. Each covers the housing stock there, what those houses usually need, the 4 services that fit, a facts box (ZIP, county, hours, estimates, insurance, guarantee), photos, and nearby towns. Copy is in `src/data/areas.ts`. The notes about each town (Kirkwood's 1890s station, University City's Delmar Loop, Washington's German settlers and so on) are general public facts, not claims about Clayton's jobs. Webster Groves and Chesterfield show photos from jobs in those towns (the source filenames say so). Every other town page shows work from around St. Louis and says so under the photo.
+- **Index pages** `/services` and `/areas` (towns grouped by St. Louis County, City of St. Louis and Franklin County).
+- **Links in:** the header now has Services and Areas, the footer lists all 8 services and all 14 towns, the homepage service plates link to their pages, and the homepage town list links to each town page.
+
+**SEO setup**
+
+- Every page has its own title (template `%s | Clayton Plastering`), meta description (all under 165 characters, no duplicates), canonical URL, Open Graph image (the page's hero photo) and one h1.
+- Schema (JSON-LD): one `HomeAndConstructionBusiness` for the whole site (phone, email, hours, payment, 14 towns as `areaServed`, offer catalog of the 8 services, Facebook and BBB in `sameAs`; no street address, no price range, no rating). Each service and town page adds a `Service` that points to that business, plus a `BreadcrumbList`.
+- `sitemap.xml` lists all 30 pages. `robots.txt` blocks everything while the preview is up.
+- Research: Google results for these searches in St. Louis are mostly directories (Angi, HomeAdvisor, BBB, Thumbtack), so a real local business page with its own photos has a fair chance. No keyword tool (Ahrefs, Semrush) was connected, so there are no search volumes yet.
+
+**Launch switch.** Two Vercel environment variables turn indexing on. Nothing else changes in the code:
+
+- `NEXT_PUBLIC_SITE_URL` = the real domain, e.g. `https://www.claytonplasteringandtuckpointing.com` (canonicals, sitemap and schema use it)
+- `SITE_INDEXABLE` = `true` (removes the noindex meta tag and the `X-Robots-Tag` header, and robots.txt then allows crawling and lists the sitemap)
+
+Tested locally with both set: robots.txt allows `/` and blocks `/api/`, the meta tag reads `index, follow`, canonicals use the real domain, and Lighthouse SEO scores 100.
+
+**Launch checklist**
+
+1. Confirm the family owns the domain (it's registered at Thryv; Sandra wasn't sure). Point it at Vercel.
+2. Set `NEXT_PUBLIC_SITE_URL` and `SITE_INDEXABLE=true` in Vercel, then redeploy.
+3. Add 301 redirects from the old site's page URLs to the matching new pages, so their Google history carries over.
+4. Add the site to Google Search Console and submit `/sitemap.xml`.
+5. Set the Google Business Profile website link to the new site, and check its categories and service area match the 14 towns.
+6. Make the name, phone and website match exactly on Yelp, BBB, Angi, Nextdoor, Thumbtack and Facebook.
+7. Send the Yelp and Instagram links so they can go in the schema `sameAs` (TODO(client) in `src/app/layout.tsx`).
+8. Ask happy customers for Google reviews, and send 2–3 to feature on the site.
+9. Set the Resend variables for the quote form (above).
 
 ## Sources checked
 
@@ -140,6 +175,14 @@ Every `TODO(client)` in `src/data/` shows on the page as an "Owner to confirm" p
 - Park Royal ballroom job details, and OK to name the building
 - Story of the raking-light / scored-stone hallway job
 - Privacy, Terms and Accessibility pages: drafts for owner review
+
+## QA (19 Dec 2026, local production build, after the service and town pages)
+
+- axe-core (WCAG 2.2 AA + best practice), all 30 pages in the sitemap × 375px and 1280px: **0 violations**.
+- SEO crawl of all 30 pages: every internal link returns 200; one h1 per page; titles 62 characters or fewer; no duplicate titles or descriptions; canonicals correct; JSON-LD parses; no images without alt; no sideways scroll at 320px.
+- Keyboard (homepage): 100 tab stops at 1280px and 96 at 375px. All have a visible focus outline, none are hidden, all targets 44px or more (short town names like "Ladue" were widened to 44px). Reflow OK at 320px and 640px.
+- Lighthouse mobile, preview mode: Performance 94 (/), 96 (/services/tuckpointing), 95 (/areas/kirkwood-mo); Accessibility 100 and Best Practices 100 on all three; CLS 0. SEO 69 only because of the intended noindex. With the launch switch on, SEO is 100.
+- Word counts: service pages 517–809, town pages 426–517.
 
 ## QA (19 Dec 2026, local production build, after the intake update)
 

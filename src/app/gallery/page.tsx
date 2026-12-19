@@ -1,50 +1,21 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 import { ClosingCta } from "@/components/ClosingCta";
 import { CorniceRule } from "@/components/CorniceRule";
+import { GalleryFigure, isPair, itemKey } from "@/components/GalleryFigure";
 import { MobileCallBar } from "@/components/MobileCallBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { business } from "@/data/business";
-import { gallery, type GalleryItem, type Photo } from "@/data/projects";
+import { gallery } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: `Gallery: plaster, stucco, tuckpointing and masonry work | ${business.name}`,
+  title: "Photo Gallery: Plaster, Stucco & Brick",
   description:
     "Before, during and after photos of plaster repair, cornices, stucco, EIFS, tuckpointing and brickwork by Clayton Plastering & Tuckpointing in St. Louis.",
   alternates: { canonical: "/gallery" },
 };
-
-const isPair = (i: GalleryItem): i is { pair: [Photo, Photo]; caption: string } => "pair" in i && Array.isArray(i.pair);
-
-function Item({ item }: { item: GalleryItem }) {
-  if (isPair(item)) {
-    const wide = item.pair[0].src.width > item.pair[0].src.height * 1.1;
-    return (
-      <figure className="plate">
-        <div className="grid grid-cols-2 gap-2">
-          {item.pair.map((p, i) => (
-            <div key={p.source} className="relative">
-              <Image src={p.src} alt={p.alt} sizes="(min-width: 1024px) 24vw, 46vw" className={`${wide ? "aspect-[4/3]" : "aspect-[4/5]"} h-auto w-full object-cover`} />
-              <span className={`kicker absolute left-2 top-2 px-2 py-1 text-[0.6875rem] ${i === 0 ? "bg-plaster text-ink" : "bg-green text-lime"}`}>
-                {i === 0 ? (p.caption === "During" ? "During" : "Before") : "After"}
-              </span>
-            </div>
-          ))}
-        </div>
-        <figcaption className="plate-caption">{item.caption}</figcaption>
-      </figure>
-    );
-  }
-  return (
-    <figure className="plate">
-      <Image src={item.src} alt={item.alt} sizes="(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 92vw" className="h-auto w-full" />
-      {item.caption && <figcaption className="plate-caption text-[0.875rem]">{item.caption}</figcaption>}
-    </figure>
-  );
-}
 
 export default function GalleryPage() {
   const count = gallery.reduce((n, s) => n + s.items.reduce((m, i) => m + (isPair(i) ? 2 : 1), 0), 0);
@@ -88,8 +59,8 @@ export default function GalleryPage() {
               </div>
               <ul className="mt-10 columns-1 gap-4 sm:columns-2 sm:gap-6 lg:columns-3 [&>li]:mb-4 sm:[&>li]:mb-6">
                 {s.items.map((item) => (
-                  <li key={isPair(item) ? item.caption : item.source} className="break-inside-avoid">
-                    <Item item={item} />
+                  <li key={itemKey(item)} className="break-inside-avoid">
+                    <GalleryFigure item={item} />
                   </li>
                 ))}
               </ul>

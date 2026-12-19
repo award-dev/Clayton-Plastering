@@ -4,8 +4,9 @@ import { LegalPage } from "@/components/LegalPage";
 import { business, mailHref, telHref } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: `Privacy Policy (draft) | ${business.name}`,
-  description: `How ${business.legalName} handles information from this website. Draft for owner review.`,
+  title: "Privacy Policy (draft)",
+  alternates: { canonical: "/privacy" },
+  description: `How ${business.legalName} handles the information you send through this website, including the free estimate form. Draft for owner review.`,
 };
 
 export default function Privacy() {

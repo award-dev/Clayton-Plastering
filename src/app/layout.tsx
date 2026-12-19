@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
+import { areaPlaces, areas } from "@/data/areas";
 import { business } from "@/data/business";
-import { services } from "@/data/services";
+import { servicePages, serviceHref } from "@/data/servicePages";
+import { absolute, BUSINESS_ID, INDEXABLE, SITE_URL } from "@/data/site";
 
 import "./globals.css";
 
@@ -29,17 +31,20 @@ const instrument = localFont({
   fallback: ["Helvetica Neue", "Helvetica", "sans-serif"],
 });
 
-const SITE_URL = "https://clayton-plastering-preview.vercel.app";
-const title = "Plaster, Stucco & Tuckpointing in St. Louis | Clayton Plastering & Tuckpointing";
+const title = "Plastering & Tuckpointing in St. Louis | Clayton Plastering";
 const description =
-  "Sixth-generation family plasterers serving St. Louis. Plaster repair and restoration, cornices and medallions, tuckpointing, masonry, stucco and EIFS. Fully insured, free estimates: (314) 726-6359.";
+  "Sixth-generation family plasterers in St. Louis: plaster repair, cornices, tuckpointing, masonry, stucco and EIFS. Fully insured. Free estimates: (314) 726-6359.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title,
+  // Inner pages set only their own part; the brand is added here. Keep page parts under ~38 characters.
+  title: { default: title, template: "%s | Clayton Plastering" },
   description,
-  // Preview only: never indexed, followed or archived (also sent as X-Robots-Tag and in robots.txt).
-  robots: { index: false, follow: false, noarchive: true, nocache: true, googleBot: { index: false, follow: false, noarchive: true } },
+  // Preview: never indexed, followed or archived (also sent as X-Robots-Tag and in robots.txt).
+  // At launch, SITE_INDEXABLE=true switches all three. See src/data/site.ts.
+  robots: INDEXABLE
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
+    : { index: false, follow: false, noarchive: true, nocache: true, googleBot: { index: false, follow: false, noarchive: true } },
   openGraph: {
     type: "website",
     title,
@@ -56,25 +61,30 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// The one business entity. Service and town pages point back to it by @id.
+// TODO(client): add the Yelp and Instagram page links to sameAs once we have them (the intake lists both).
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
+  "@id": BUSINESS_ID,
   name: business.name,
   legalName: business.legalName,
-  url: business.currentWebsite,
+  url: SITE_URL,
   telephone: business.phoneE164,
   email: business.email,
   image: `${SITE_URL}/og.jpg`,
   slogan: business.brandLine,
   logo: `${SITE_URL}/icon.png`,
-  areaServed: business.serviceTowns.map((t) => ({ "@type": "Place", name: `${t.name}, MO` })),
+  areaServed: areas.flatMap(areaPlaces),
   openingHours: business.hours.map((h) => h.schema).filter(Boolean),
   paymentAccepted: business.payment.join(", "),
-  sameAs: [business.links.facebook],
+  founder: { "@type": "Person", name: 'Maurice J. "Moe" Dalton' },
+  employee: business.owners.map((name) => ({ "@type": "Person", name })),
+  sameAs: [business.links.facebook, business.ratings.bbb.url, business.links.yelp].filter(Boolean),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Plastering and masonry services",
-    itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name } })),
+    name: "Plastering, masonry and stucco services",
+    itemListElement: servicePages.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: absolute(serviceHref(s.slug)) } })),
   },
 };
 
@@ -89,7 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </body>
     </html>
   );

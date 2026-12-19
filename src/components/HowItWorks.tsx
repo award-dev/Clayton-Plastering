@@ -63,8 +63,10 @@ export function HowItWorks() {
             <p className="mt-3">St. Louis and the surrounding area, homes and businesses:</p>
             <ul className="mt-2 columns-2 gap-4 text-[0.9375rem]">
               {business.serviceTowns.map((t) => (
-                <li key={t.name} className="break-inside-avoid py-0.5">
-                  {t.name}
+                <li key={t.name} className="break-inside-avoid">
+                  <Link href={`/areas/${t.slug}`} className="inline-flex min-h-11 min-w-11 items-center underline decoration-rule underline-offset-4 hover:text-green hover:decoration-green">
+                    {t.name}
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -11,7 +11,7 @@ import { PhoneIcon, TextIcon } from "@/components/Icons";
 import { business, mailHref, smsHref, telHref, TEXT_A_PHOTO } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: `Free estimate & contact | ${business.name}`,
+  title: "Free Estimate & Contact",
   description: `Ask for a free estimate on plaster, tuckpointing, masonry, stucco or EIFS work in St. Louis. Call or text ${business.phone}, or send photos with the form.`,
   alternates: { canonical: "/contact" },
 };

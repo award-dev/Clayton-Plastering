@@ -1,6 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 
+import { serviceHref, servicePages } from "@/data/servicePages";
 import { services, type Service } from "@/data/services";
+
+import { ArrowIcon } from "./Icons";
 
 function PlateImage({ s }: { s: Service }) {
   if (s.pair) {
@@ -35,7 +39,10 @@ export function Services() {
             </h2>
           </div>
           <p className="max-w-md text-[1.0625rem] text-muted lg:col-span-5 lg:justify-self-end">
-            Old plaster, new stucco, worn brick. Inside and out, homes and businesses, all over St.&nbsp;Louis.
+            Old plaster, new stucco, worn brick. Inside and out, homes and businesses, all over St.&nbsp;Louis.{" "}
+            <Link href="/services" className="link inline-flex min-h-11 items-center font-semibold">
+              All services
+            </Link>
           </p>
         </div>
 
@@ -63,6 +70,18 @@ export function Services() {
                         {x}
                       </li>
                     ))}
+                  </ul>
+                  <ul className="mt-4 flex flex-wrap gap-x-5">
+                    {servicePages
+                      .filter((p) => p.plate === s.id)
+                      .map((p) => (
+                        <li key={p.slug}>
+                          <Link href={serviceHref(p.slug)} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-green underline underline-offset-4">
+                            More on {p.name.toLowerCase().startsWith("eifs") ? "EIFS" : p.name.toLowerCase()}
+                            <ArrowIcon />
+                          </Link>
+                        </li>
+                      ))}
                   </ul>
                 </div>
               </div>

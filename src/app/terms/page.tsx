@@ -4,8 +4,9 @@ import { LegalPage } from "@/components/LegalPage";
 import { business, mailHref, telHref } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: `Terms of Use (draft) | ${business.name}`,
-  description: `Terms for using the ${business.legalName} website. Draft for owner review.`,
+  title: "Terms of Use (draft)",
+  alternates: { canonical: "/terms" },
+  description: `Terms for using the ${business.legalName} website: photos, content, estimates and links. Draft for owner review before launch.`,
 };
 
 export default function Terms() {

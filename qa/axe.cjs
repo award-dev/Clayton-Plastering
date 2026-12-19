@@ -1,11 +1,16 @@
 // axe-core WCAG 2.2 AA scan at mobile and desktop widths, for every page.
 // Usage: AXE_PATH=/path/to/axe.min.js node qa/axe.cjs <baseUrl>
+// Set ALL=1 to scan every page listed in the sitemap instead of the core pages.
 const { chromium } = require("playwright");
 const fs = require("fs");
 (async () => {
   const base = process.argv[2] || "http://localhost:3100";
   const axeSrc = fs.readFileSync(process.env.AXE_PATH, "utf8");
-  const pages = ["/", "/gallery", "/contact", "/privacy", "/terms", "/accessibility"];
+  let pages = ["/", "/services", "/services/plaster-repair", "/areas", "/areas/kirkwood-mo", "/gallery", "/contact", "/privacy", "/terms", "/accessibility"];
+  if (process.env.ALL) {
+    const xml = await (await fetch(base + "/sitemap.xml")).text();
+    pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  }
   const browser = await chromium.launch();
   let total = 0;
   for (const [label, vp] of [["mobile", { width: 375, height: 812 }], ["desktop", { width: 1280, height: 900 }]]) {

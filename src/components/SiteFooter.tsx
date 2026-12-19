@@ -2,10 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 import seal from "@/assets/brand/seal.png";
+import { areaHref, areas } from "@/data/areas";
 import { business, mailHref, preview, telHref } from "@/data/business";
+import { serviceHref, servicePages } from "@/data/servicePages";
 
 const pages = [
   ["/", "Home"],
+  ["/services", "Services"],
+  ["/areas", "Areas we serve"],
   ["/gallery", "Gallery"],
   ["/contact", "Contact & free estimate"],
   ["/privacy", "Privacy"],
@@ -65,6 +69,36 @@ export function SiteFooter() {
           <h2 className="kicker text-amber">About this page</h2>
           <p className="mt-3 text-[0.875rem] leading-relaxed">{preview.disclaimer}</p>
         </div>
+      </div>
+      <div className="wrap mt-10 grid gap-10 border-t border-green pt-8 md:grid-cols-12">
+        <nav aria-labelledby="footer-services" className="md:col-span-4">
+          <h2 id="footer-services" className="kicker text-amber">
+            Services
+          </h2>
+          <ul className="mt-3 grid gap-x-6 xs:grid-cols-2 md:grid-cols-1">
+            {servicePages.map((s) => (
+              <li key={s.slug}>
+                <Link href={serviceHref(s.slug)} className="inline-flex min-h-11 min-w-11 items-center text-lime underline-offset-4 hover:underline">
+                  {s.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-areas" className="md:col-span-8">
+          <h2 id="footer-areas" className="kicker text-amber">
+            Areas we serve
+          </h2>
+          <ul className="mt-3 grid gap-x-6 xs:grid-cols-2 lg:grid-cols-3">
+            {areas.map((a) => (
+              <li key={a.slug}>
+                <Link href={areaHref(a.slug)} className="inline-flex min-h-11 min-w-11 items-center text-lime underline-offset-4 hover:underline">
+                  {a.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <div className="wrap mt-10 border-t border-green pt-6 text-[0.875rem]">
         <p>

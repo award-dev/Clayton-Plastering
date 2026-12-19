@@ -4,8 +4,9 @@ import { LegalPage } from "@/components/LegalPage";
 import { business, mailHref, telHref } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: `Accessibility (draft) | ${business.name}`,
-  description: `Accessibility statement for the ${business.legalName} website. Draft for owner review.`,
+  title: "Accessibility (draft)",
+  alternates: { canonical: "/accessibility" },
+  description: `Accessibility statement for the ${business.legalName} website: what we've done, known limits, and how to reach us for help.`,
 };
 
 export default function Accessibility() {
