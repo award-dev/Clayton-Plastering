@@ -1,4 +1,4 @@
-# Clayton Plastering & Tuckpointing: 20 logo options
+# Clayton Plastering & Tuckpointing: logo options
 
 Kept exactly from today's logo: **the guy** (every line, the same green `#006A10`) and **the name lettering** (the same letter shapes and words). Both were traced from the original artwork (`source/logo-original.png`) into vector shapes. A rebuild from the traces differs from the original by only 93 of 886,464 pixels, all of them at anti-aliased edges.
 
@@ -27,16 +27,27 @@ New in every option: the layout, frames, colors and supporting details. The phon
 | 19 | The Split | Two-tone: guy on deep green, name on cream (wide) |
 | 20 | The Minimal | Thin line, name on one spaced-out line; quiet and modern |
 
+## Round 3: The Seal with brick and plaster (left-handed)
+
+The client picked 01, The Seal, and asked for the brick-and-plaster circle from their reference logo inside it. The owner is left-handed, so the guy is mirrored: he now faces right and holds the trowel in his **left** hand, with every line and color unchanged. Only the guy is mirrored, never the lettering.
+
+| # | Name | Inside the circle |
+|---|---|---|
+| 01B | The Seal, brick + plaster | Exposed brick behind him, fresh plaster where he's working |
+| 01C | The Seal, plaster + brick | Plaster left, brick right, as in the reference; the white tools stand out most against the brick |
+
+The brick and plaster are drawn as vector shapes (running-bond brick, a mottled plaster texture, a broken plaster edge), so they scale cleanly and need no photos. A thin cream outline around the guy lifts him off the background.
+
 ## Files
 
 - `svg/`: vector masters, one per option, plus `guy-traced.svg` (the illustration on its own). All text is outlined, so no fonts are needed to open them.
 - `png/`: transparent PNGs at 2x.
-- `logo-options-sheet.jpg`: options 1–10 on one sheet; `logo-options-sheet-round2.jpg`: options 11–20.
-- `source/`: the traced parts (`assets.json`) and the scripts that build every option (`options.py` for 1–10, `options2.py` for 11–20).
+- `logo-options-sheet.jpg`: options 1–10 on one sheet; `logo-options-sheet-round2.jpg`: options 11–20; `logo-options-sheet-round3.jpg`: 01B and 01C.
+- `source/`: the traced parts (`assets.json`) and the scripts that build every option (`options.py` for 1–10, `options2.py` for 11–20, `seal_combo.py` for 01B and 01C).
 
 ## Palette
 
-Logo green `#006A10` · deep green `#0E3B1C` · plaster cream `#F4EFE3` · brick `#9C3A27` · sage `#C9D5C7` · gold `#C59A3E` · ink `#111111`. Round two adds blueprint blue `#1F4E79`, stone `#E9E3D6`/`#D8CFBD` and handle wood `#8A5A33`.
+Logo green `#006A10` · deep green `#0E3B1C` · plaster cream `#F4EFE3` · brick `#9C3A27` · sage `#C9D5C7` · gold `#C59A3E` · ink `#111111`. Round two adds blueprint blue `#1F4E79`, stone `#E9E3D6`/`#D8CFBD` and handle wood `#8A5A33`. Round three adds plaster grays `#D1C9BA`/`#E2DBCE`/`#BDB4A4` and brick reds `#7E2D1D` to `#A5462F`.
 
 Supporting words (for example "Est. six generations ago" and "St. Louis · Missouri") are set in the website's fonts, Instrument Sans and Libre Caslon Text, and outlined.
 
@@ -47,6 +58,7 @@ python3 -m venv .venv && .venv/bin/pip install fonttools brotli
 .venv/bin/python brand/logo-options/source/options.py            # writes svg/
 .venv/bin/python brand/logo-options/source/options.py out 04-shield   # one option, to another folder
 .venv/bin/python brand/logo-options/source/options2.py           # writes 11-20 to svg/
+.venv/bin/python brand/logo-options/source/seal_combo.py         # writes 01B and 01C to svg/
 ```
 
 `trace.py` and `masks.py` re-trace the original into `assets.json`; they need `potrace`.

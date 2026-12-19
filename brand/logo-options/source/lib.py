@@ -40,6 +40,20 @@ def guy_c(cx, cy, h):
     s = h / FH
     return guy(cx - FW * s / 2, cy - h / 2, h)[0]
 
+def guy_left_c(cx, cy, h, keyline=None):
+    """The same illustration mirrored, so he holds the trowel in his LEFT hand (the owner is left-handed).
+    Centered on (cx, cy), height h. keyline=(color, px) adds an outline around his silhouette to lift him off a busy background."""
+    s = h / FH
+    f = A["figure"]
+    x = cx + FW * s / 2; y = cy - h / 2
+    key = ""
+    if keyline:
+        col, px = keyline
+        key = f'<path transform="{f["white"]["transform"]}" d="{f["white"]["d"]}" fill="{col}" stroke="{col}" stroke-width="{px / s:.2f}" stroke-linejoin="round"/>'
+    body = "".join(f'<path transform="{f[k]["transform"]}" d="{f[k]["d"]}" fill="{c}"/>'
+                   for k, c in (("white", WHITE), ("green", GREEN), ("black", "#000")))
+    return f'<g transform="translate({x:.2f} {y:.2f}) scale({-s:.5f} {s:.5f}) translate({-FIG[0]} {-FIG[1]})">{key}{body}</g>'
+
 # ---- original lettering ----
 L1, L2, PH = A["letters"]["line1"], A["letters"]["line2"], A["letters"]["phone"]
 WORDS = {
