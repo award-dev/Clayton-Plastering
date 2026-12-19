@@ -10,16 +10,17 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 2026">
+    <LegalPage title="Privacy Policy" updated="December 2026">
       <p>
         This policy explains what information {business.legalName} (&ldquo;we&rdquo;) collects through this website and what we do with it. Effective date: to be
         set at launch.
       </p>
       <h2>What this site collects</h2>
       <p>
-        This website has no forms that send information to us. If you call, text or email us using the links on this site, your phone carrier or
-        email provider delivers that message to us directly, and we receive whatever you choose to send (for example your name, number, address and
-        photos of the work).
+        The estimate form on the Contact page sends us what you type into it (your name, phone number, email, the address of the job and a description)
+        and any photos you add. It&rsquo;s delivered to us by email through an email delivery service, which handles it only to deliver it. If you call,
+        text or email us using the links on this site, your phone carrier or email provider delivers that message to us directly, and we receive
+        whatever you choose to send.
       </p>
       <p>
         The &ldquo;Match my wall&rdquo; tool runs entirely in your browser. It writes a draft text message for you; nothing is sent until you choose to send it from

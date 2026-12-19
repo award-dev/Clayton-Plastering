@@ -5,7 +5,7 @@ const fs = require("fs");
 (async () => {
   const base = process.argv[2] || "http://localhost:3100";
   const axeSrc = fs.readFileSync(process.env.AXE_PATH, "utf8");
-  const pages = ["/", "/privacy", "/terms", "/accessibility"];
+  const pages = ["/", "/gallery", "/contact", "/privacy", "/terms", "/accessibility"];
   const browser = await chromium.launch();
   let total = 0;
   for (const [label, vp] of [["mobile", { width: 375, height: 812 }], ["desktop", { width: 1280, height: 900 }]]) {

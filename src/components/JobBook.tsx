@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { business } from "@/data/business";
 import { clips, jobBook } from "@/data/projects";
@@ -48,14 +49,19 @@ export function JobBook() {
           ))}
         </ul>
 
-        <p className="mt-8 text-[1.0625rem]">
-          More on{" "}
-          <a href={business.links.facebook} target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center font-semibold">
-            Clayton Plastering&rsquo;s Facebook page
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          .
-        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[1.0625rem]">
+          <Link href="/gallery" className="btn btn-primary">
+            See the whole gallery
+          </Link>
+          <p>
+            More on{" "}
+            <a href={business.links.facebook} target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center font-semibold">
+              Clayton Plastering&rsquo;s Facebook page
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </section>
   );

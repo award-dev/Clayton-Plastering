@@ -1,7 +1,11 @@
-// Answers stick to what the business has said publicly (website, BBB, Facebook).
+// Answers stick to what the business has said: the intake form (Dec 2026) first, then the website, BBB and Facebook.
 // Anything not confirmed is flagged with `confirm`.
 
+import { business } from "./business";
+
 export type Faq = { q: string; a: string; confirm?: string };
+
+const towns = business.serviceTowns.map((t) => t.name);
 
 export const faqs: Faq[] = [
   {
@@ -14,23 +18,38 @@ export const faqs: Faq[] = [
   },
   {
     q: "What does it cost?",
-    a: "It depends on the wall, the damage and the finish. The estimate is free, and you get a price before we start.",
+    a: "It depends on the wall, the damage and the finish, so we don't post prices. The estimate is free, and you get a price before we start.",
+  },
+  {
+    q: "How soon can you get to me?",
+    a: `Call or text a photo and we'll tell you honestly where the schedule stands. We work ${business.hoursShort}, and we don't do emergency or after-hours calls.`,
+  },
+  {
+    q: "Can I text you photos?",
+    a: `Yes. Text them to ${business.phone}. A few photos of the damage, and the wall around it, tell us most of what we need.`,
   },
   {
     q: "Are you going to wreck my house?",
     a: "Drop cloths go down in every room we work in, and cleanup is part of the job. One customer still found a few crumbs of plaster on the floor afterward. We read our reviews too.",
   },
   {
-    q: "Do you work with property managers and condo associations?",
-    a: "Yes. Repairs after leaks and other trades, common areas, facades and stucco for managed buildings.",
+    q: "Are you insured?",
+    a: `Yes. ${business.insurance.replace("Fully insured, with", "We're fully insured, with")}`,
   },
   {
-    q: "Do you do commercial work?",
-    a: "Storefronts, offices, churches and municipal buildings: facades, EIFS, stucco and interior plaster.",
+    q: "Is the work guaranteed?",
+    a: `Yes. ${business.workmanshipPromise}`,
   },
   {
-    q: "Are you licensed and insured?",
-    a: "Owner to confirm before launch.",
-    confirm: "License and insurance details",
+    q: "Where do you work?",
+    a: `St. Louis and the surrounding area, in Missouri: ${towns.slice(0, -1).join(", ")} and ${towns[towns.length - 1]}. Not sure if you're close enough? Ask.`,
+  },
+  {
+    q: "Do you work for businesses?",
+    a: "Yes. Storefronts, offices and churches: facades, EIFS, stucco, tuckpointing and interior plaster.",
+  },
+  {
+    q: "How can I pay?",
+    a: "Cash, check, Venmo, Cash App or Zelle.",
   },
 ];

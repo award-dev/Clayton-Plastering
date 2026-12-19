@@ -6,7 +6,6 @@ import { useState } from "react";
 import { business, smsHref, telHref } from "@/data/business";
 import { buildNote, finishes, places, problems, type Option } from "@/data/textures";
 
-import { Confirm } from "./Confirm";
 import { TextIcon } from "./Icons";
 
 function Check() {
@@ -176,7 +175,7 @@ export function MatchMyWall() {
               <a href={telHref} className="link inline-flex min-h-11 items-center font-semibold">
                 Call {business.phone}
               </a>
-              , Monday to Saturday.
+              , {business.hoursShort}.
             </p>
 
             {f && (
@@ -189,9 +188,6 @@ export function MatchMyWall() {
               </figure>
             )}
 
-            <p className="mt-6">
-              <Confirm>that {business.phone} can take texts and photos</Confirm>
-            </p>
           </div>
         </div>
       </div>

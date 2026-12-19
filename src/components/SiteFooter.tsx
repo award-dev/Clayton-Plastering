@@ -1,47 +1,53 @@
+import Image from "next/image";
 import Link from "next/link";
 
+import seal from "@/assets/brand/seal.png";
 import { business, mailHref, preview, telHref } from "@/data/business";
 
-import { Wordmark } from "./Wordmark";
+const pages = [
+  ["/", "Home"],
+  ["/gallery", "Gallery"],
+  ["/contact", "Contact & free estimate"],
+  ["/privacy", "Privacy"],
+  ["/terms", "Terms"],
+  ["/accessibility", "Accessibility"],
+] as const;
 
 export function SiteFooter() {
   return (
     <footer className="bg-green-deep pb-28 pt-14 text-green-soft lg:pb-14">
       <div className="wrap grid gap-10 md:grid-cols-12">
         <div className="md:col-span-4">
-          <Wordmark tone="light" />
-          <p className="mt-4 max-w-xs text-[0.9375rem]">Plaster, stucco, ornamental plaster and tuckpointing in St. Louis, MO. Family-run, sixth generation.</p>
+          {/* The 01C seal: brick and plaster behind the left-handed plasterer. */}
+          <Image src={seal} alt={`${business.name} seal`} sizes="144px" className="h-36 w-36" />
+          <p className="mt-5 max-w-xs text-[0.9375rem]">
+            Plaster, tuckpointing, masonry, stucco and EIFS in St. Louis and the surrounding area. Family owned and operated: {business.brandLine}.
+          </p>
         </div>
         <div className="md:col-span-3">
           <h2 className="kicker text-amber">Contact</h2>
           <ul className="mt-3 space-y-2">
             <li>
               <a href={telHref} className="inline-flex min-h-11 items-center text-lime underline-offset-4 hover:underline">
-                {business.phone}
+                {business.phone} <span className="ml-1 text-green-soft">(call or text)</span>
               </a>
             </li>
             <li>
-              <a href={mailHref} className="inline-flex min-h-11 items-center break-all text-lime underline-offset-4 hover:underline">
-                {business.email}
+              <a href={mailHref} className="inline-flex min-h-11 items-center break-words text-lime underline-offset-4 hover:underline">
+                <span>
+                  {business.email.split("@")[0]}
+                  <wbr />@{business.email.split("@")[1]}
+                </span>
               </a>
             </li>
-            {business.hours
-              .filter((h) => h.open)
-              .map((h) => (
-                <li key={h.days}>
-                  {h.days}, {h.open} – {h.close}
-                </li>
-              ))}
+            <li>{business.hoursShort}</li>
+            <li>Fully insured · Free estimates</li>
           </ul>
         </div>
         <div className="md:col-span-2">
           <h2 className="kicker text-amber">Pages</h2>
           <ul className="mt-3 space-y-1">
-            {[
-              ["/privacy", "Privacy"],
-              ["/terms", "Terms"],
-              ["/accessibility", "Accessibility"],
-            ].map(([href, label]) => (
+            {pages.map(([href, label]) => (
               <li key={href}>
                 <Link href={href} className="inline-flex min-h-11 items-center text-lime underline-offset-4 hover:underline">
                   {label}

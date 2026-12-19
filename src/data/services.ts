@@ -1,6 +1,8 @@
-import { photos, type Photo } from "./projects";
+import { intake, photos, type Photo } from "./projects";
 
-// Services come from the current website and the BBB profile. No exclusions were given.
+// Services come from the client's intake form (Dec 2026), ordered by the work they want most:
+// plastering, tuckpointing, masonry, then EIFS and stucco.
+// Excluded by the client: drywall. It must not appear anywhere on the site (copy, alt text, schema, meta).
 // Each one is a "plate" in the pattern book. Plate numbers are Roman, like an old trade catalog.
 
 export type Service = {
@@ -19,57 +21,57 @@ export const services: Service[] = [
   {
     plate: "I",
     id: "plaster-repair",
-    name: "Plaster repair & texture matching",
-    line: "The hole the plumber left. The ceiling the tub leaked through.",
-    body: "We patch old plaster so the patch doesn't announce itself: smooth, sand, swirl, heavy knife, whatever the house already has. Whole rooms, too.",
-    includes: ["Holes after plumbers and electricians", "Water damage", "Cracks and sagging ceilings", "Skim coats and full replaster", "Drywall"],
+    name: "Plaster repair & restoration",
+    line: "The ceiling the tub leaked through. The hole the plumber left.",
+    body: "We repair old plaster so the patch doesn't announce itself, matching whatever texture the house already has: smooth, sand, swirl or heavy knife. One crack or whole rooms.",
+    includes: ["Water-damaged plaster", "Cracks, holes and sagging ceilings", "Texture matching", "Historic plaster restoration and preservation"],
     photo: photos.fireplaceAfter,
     pair: [photos.fireplaceBefore, photos.fireplaceAfter],
   },
   {
     plate: "II",
     id: "ornamental",
-    name: "Ornamental plaster",
-    line: "Cornices, medallions, ribs and crowns. Cast, run and set.",
-    body: "When a piece of the ceiling's decoration is missing, we make another one that looks like it was always there.",
-    includes: ["Cornice repair and new runs", "Ceiling medallions", "Crown and window moldings", "Niches and arches", "Ribbed and vaulted ceilings"],
+    name: "Cornices, medallions & architectural detail",
+    line: "Cast, run and set by hand.",
+    body: "When a piece of a ceiling's decoration is missing, we make another that looks like it was always there. We can also add new detail to a plain room.",
+    includes: ["Cornice repair and new runs", "Ceiling medallions", "Crown and window moldings", "Niches, arches and ribbed ceilings", "Architectural enhancements"],
     photo: photos.gothicCeiling,
   },
   {
     plate: "III",
-    id: "stucco-eifs",
-    name: "Stucco & EIFS",
-    line: "Old stucco blended with new. New stucco from scratch.",
-    body: "Exteriors, additions and foundations, in traditional stucco or EIFS (Dryvit-type) systems. Spanish adobe to sand pebble finishes.",
-    includes: ["Stucco repair and matching", "New stucco and EIFS", "Foundation stucco", "Stone veneer", "Additions"],
-    photo: photos.spanishStucco,
-  },
-  {
-    plate: "IV",
     id: "tuckpointing",
-    name: "Tuckpointing & masonry",
+    name: "Tuckpointing",
     line: "St. Louis is a brick town. Brick needs mortar.",
-    body: "We grind out tired joints and repoint them, rebuild chimneys, and fix the stone and brick around the house.",
-    includes: ["Tuckpointing", "Chimneys", "Stone foundations", "Patios, walkways and porches", "Brick mailboxes"],
+    body: "Worn mortar joints ground out and repointed on brick homes, chimneys and commercial buildings, before water gets in behind the brick.",
+    includes: ["Brick homes and buildings", "Chimneys", "Stone foundations", "Porches and garden walls"],
     photo: photos.chimneyAfter,
     pair: [photos.chimneyBefore, photos.chimneyAfter],
   },
   {
+    plate: "IV",
+    id: "masonry",
+    name: "Masonry repair & brickwork",
+    line: "Brick laid, rebuilt and restored.",
+    body: "From rebuilding a crumbling corner to laying new brick, plus the stone, hearths and glass block around the house.",
+    includes: ["Brick laying", "Masonry repair and restoration", "Hearth repair", "Stone work", "Glass block installation"],
+    photo: intake.pavilionFireplace,
+  },
+  {
     plate: "V",
-    id: "waterproofing",
-    name: "Waterproofing & caulking",
-    line: "The unglamorous part that keeps the rest standing.",
-    body: "Sealing joints, openings and masonry so the water stays outside where it belongs.",
-    includes: ["Caulking", "Masonry water sealing", "Cement board", "Washing"],
-    photo: photos.stoneFoundation,
+    id: "stucco-eifs",
+    name: "Stucco & EIFS",
+    line: "Old stucco blended with new. New stucco from scratch.",
+    body: "Traditional stucco and EIFS (exterior insulation and finish systems) for homes, additions, foundations and storefronts, matched to what's already there.",
+    includes: ["Stucco repair and matching", "Traditional stucco", "EIFS", "Foundation stucco", "Commercial facades"],
+    photo: photos.spanishStucco,
   },
   {
     plate: "VI",
-    id: "commercial",
-    name: "Commercial & property managers",
-    line: "Storefronts, offices, churches and condo buildings.",
-    body: "Facades, interior plaster and EIFS for businesses, plus steady repair work for property managers and condo associations.",
-    includes: ["Storefront facades", "EIFS projects", "Churches and older public buildings", "Property management and condo associations"],
-    photo: photos.commercialBlock,
+    id: "waterproofing",
+    name: "Waterproofing & caulking",
+    line: "The unglamorous part that keeps the rest standing.",
+    body: "Sealing masonry, joints and openings so the water stays outside where it belongs, on homes and businesses.",
+    includes: ["Masonry waterproofing", "Caulking joints and openings"],
+    photo: photos.stoneFoundation,
   },
 ];

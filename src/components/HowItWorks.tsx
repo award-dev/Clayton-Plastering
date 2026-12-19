@@ -1,11 +1,11 @@
-import { business, smsHref, telHref } from "@/data/business";
+import Link from "next/link";
 
-import { Confirm } from "./Confirm";
+import { business, smsHref, telHref, TEXT_A_PHOTO } from "@/data/business";
 
 const steps = [
   {
     title: "Call, or text a photo",
-    body: `${business.phone}. A photo of the damage tells us most of what we need before anyone drives over.`,
+    body: `${business.phone}. A photo of the damage tells us most of what we need before anyone drives over. Or use the quote form.`,
   },
   {
     title: "Free estimate",
@@ -16,9 +16,8 @@ const steps = [
     body: "Every room we work in gets covered first. Cleanup is part of the job, not an extra.",
   },
   {
-    title: "One-year promise",
-    body: business.workmanshipPromise,
-    confirm: "wording of the one-year workmanship promise (from the BBB profile)",
+    title: "One-year guarantee",
+    body: `${business.workmanshipPromise} ${business.insurance}`,
   },
 ];
 
@@ -42,11 +41,6 @@ export function HowItWorks() {
                 {s.title}
               </h3>
               <p className="mt-2 text-ink">{s.body}</p>
-              {s.confirm && (
-                <p className="mt-4">
-                  <Confirm>{s.confirm}</Confirm>
-                </p>
-              )}
             </li>
           ))}
         </ol>
@@ -62,33 +56,33 @@ export function HowItWorks() {
                 </div>
               ))}
             </dl>
-            {!business.hoursConfirmed && (
-              <p className="mt-4">
-                <Confirm>hours (website says 8–5; Google lists Monday 8–4)</Confirm>
-              </p>
-            )}
+            <p className="mt-3 text-[0.9375rem] text-muted">No emergency or after-hours calls. Texts and the quote form are fine any time.</p>
           </div>
           <div>
             <h3 className="text-2xl font-semibold">Where we work</h3>
-            <p className="mt-3">
-              {business.serviceArea}: homes, storefronts, churches and condo buildings. Text a photo and your ZIP if you&rsquo;re not sure.
-            </p>
-            {!business.serviceAreaConfirmed && (
-              <p className="mt-4">
-                <Confirm>the towns and neighborhoods you cover</Confirm>
-              </p>
-            )}
+            <p className="mt-3">St. Louis and the surrounding area, homes and businesses:</p>
+            <ul className="mt-2 columns-2 gap-4 text-[0.9375rem]">
+              {business.serviceTowns.map((t) => (
+                <li key={t.name} className="break-inside-avoid py-0.5">
+                  {t.name}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-[0.9375rem] text-muted">Missouri only. Not on the list? Text a photo and your ZIP.</p>
           </div>
           <div>
             <h3 className="text-2xl font-semibold">Paying</h3>
-            <p className="mt-3">{business.payment.join(", ")}.</p>
+            <p className="mt-3">Cash, check, Venmo, Cash App or Zelle. No prices online: every estimate is free.</p>
             <div className="mt-5 flex flex-wrap gap-2">
               <a href={telHref} className="btn btn-primary">
                 Call {business.phone}
               </a>
-              <a href={smsHref("Hi Clayton Plastering, I have a wall that needs a look. Photo attached.")} className="btn btn-ghost">
+              <a href={smsHref(TEXT_A_PHOTO)} className="btn btn-ghost">
                 Text a photo
               </a>
+              <Link href="/contact" className="btn btn-ghost">
+                Quote form
+              </Link>
             </div>
           </div>
         </div>

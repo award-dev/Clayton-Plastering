@@ -32,7 +32,7 @@ const instrument = localFont({
 const SITE_URL = "https://clayton-plastering-preview.vercel.app";
 const title = "Plaster, Stucco & Tuckpointing in St. Louis | Clayton Plastering & Tuckpointing";
 const description =
-  "Sixth-generation family plasterers in St. Louis. Plaster repair and texture matching, ornamental cornices, stucco and EIFS, tuckpointing and chimneys. Free estimates: (314) 726-6359.";
+  "Sixth-generation family plasterers serving St. Louis. Plaster repair and restoration, cornices and medallions, tuckpointing, masonry, stucco and EIFS. Fully insured, free estimates: (314) 726-6359.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -48,7 +48,6 @@ export const metadata: Metadata = {
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Restored ornamental plaster cornice beside the words Six generations of St. Louis plaster" }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
-  icons: { icon: "/icon.svg" },
 };
 
 export const viewport: Viewport = {
@@ -67,7 +66,8 @@ const jsonLd = {
   email: business.email,
   image: `${SITE_URL}/og.jpg`,
   slogan: business.brandLine,
-  areaServed: { "@type": "City", name: "St. Louis", containedInPlace: { "@type": "State", name: "Missouri" } },
+  logo: `${SITE_URL}/icon.png`,
+  areaServed: business.serviceTowns.map((t) => ({ "@type": "Place", name: `${t.name}, MO` })),
   openingHours: business.hours.map((h) => h.schema).filter(Boolean),
   paymentAccepted: business.payment.join(", "),
   sameAs: [business.links.facebook],

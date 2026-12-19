@@ -38,12 +38,23 @@ The client picked 01, The Seal, and asked for the brick-and-plaster circle from 
 
 The brick and plaster are drawn as vector shapes (running-bond brick, a mottled plaster texture, a broken plaster edge), so they scale cleanly and need no photos. A thin cream outline around the guy lifts him off the background.
 
+## Round 4: chosen for the website
+
+The family picked **01C** as the main logo (website body and footer) and **06** for the header and top bar. 06 was rebuilt with the same left-handed guy as 01C so the two match.
+
+| No. | Name | Use |
+|---|---|---|
+| 06b | Lockup, left-handed | Full lockup with phone line and "St. Louis, MO · Sixth generation". For print, signs and the truck |
+| 06c | Lockup, header | Compact version for the website header: guy, rule, CLAYTON, PLASTERING & TUCKPOINTING. No small text, so it stays legible at 44px tall |
+
+The site uses `src/assets/brand/lockup-header.png` (from 06c) and `src/assets/brand/seal.png` (from 01C). The favicon and Apple touch icon are cut from the seal.
+
 ## Files
 
 - `svg/`: vector masters, one per option, plus `guy-traced.svg` (the illustration on its own). All text is outlined, so no fonts are needed to open them.
 - `png/`: transparent PNGs at 2x.
 - `logo-options-sheet.jpg`: options 1–10 on one sheet; `logo-options-sheet-round2.jpg`: options 11–20; `logo-options-sheet-round3.jpg`: 01B and 01C.
-- `source/`: the traced parts (`assets.json`) and the scripts that build every option (`options.py` for 1–10, `options2.py` for 11–20, `seal_combo.py` for 01B and 01C).
+- `source/`: the traced parts (`assets.json`) and the scripts that build every option (`options.py` for 1–10, `options2.py` for 11–20, `seal_combo.py` for 01B and 01C, `lockup_left.py` for 06b and 06c).
 
 ## Palette
 
@@ -59,6 +70,7 @@ python3 -m venv .venv && .venv/bin/pip install fonttools brotli
 .venv/bin/python brand/logo-options/source/options.py out 04-shield   # one option, to another folder
 .venv/bin/python brand/logo-options/source/options2.py           # writes 11-20 to svg/
 .venv/bin/python brand/logo-options/source/seal_combo.py         # writes 01B and 01C to svg/
+.venv/bin/python brand/logo-options/source/lockup_left.py        # writes 06b and 06c to svg/
 ```
 
 `trace.py` and `masks.py` re-trace the original into `assets.json`; they need `potrace`.

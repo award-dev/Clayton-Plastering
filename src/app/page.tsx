@@ -1,6 +1,7 @@
 import { Ballroom } from "@/components/Ballroom";
 import { ClosingCta } from "@/components/ClosingCta";
 import { CorniceRule } from "@/components/CorniceRule";
+import { Craft } from "@/components/Craft";
 import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { Heritage } from "@/components/Heritage";
@@ -21,6 +22,7 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Services />
+        <Craft />
         <MatchMyWall />
         <Ballroom />
         <RakingLight />

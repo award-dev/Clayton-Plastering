@@ -16,13 +16,13 @@ export function Hero() {
         {/* Words */}
         <div className="lg:col-span-6 lg:pr-4">
           <p className="kicker text-sage-ink">
-            Plaster · Stucco · Tuckpointing <span className="text-muted">— St. Louis, MO</span>
+            Plaster · Tuckpointing · Masonry · Stucco <span className="text-muted">— St. Louis, MO</span>
           </p>
           <h1 id="hero-title" className="mt-3 text-[2.625rem] sm:mt-4 font-semibold text-ink xs:text-[3.25rem] sm:text-6xl lg:text-[3.75rem] xl:text-[4.25rem]">
             Six generations of St.&nbsp;Louis <em className="font-medium text-green">plaster.</em>
           </h1>
           <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink sm:mt-5 sm:text-[1.1875rem]">
-            The hole the plumber left. The stucco nobody else could match. The cornice your house was built with. We fix all three, and this
+            The hole the plumber left. The brick that needs pointing. The cornice your house was built with. We fix all of it, and this
             family has been doing it for six generations.
           </p>
 

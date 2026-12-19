@@ -2,7 +2,53 @@
 
 Gathered 9 Nov 2026. Direction A ("The Pattern Book") built the same day.
 
-**Preview handling:** share the link only with the owner. If they say no, or don't answer within 30 days (by **9 Dec 2026**), delete the Vercel deployment and the downloaded assets, and note the date here.
+**Preview handling:** the owner said yes. Sandra Mohan sent the completed website intake on **19 Dec 2026**, so the 30-day deletion rule no longer applies. The preview stays `noindex` until launch.
+
+## Client intake, 19 Dec 2026 (supersedes the older facts below)
+
+Source: the intake form in the command center, signed off by Sandra. Where it disagrees with the website, Facebook or BBB facts further down, the intake wins.
+
+**What changed on the site**
+
+- Name and line: Clayton Plastering & Tuckpointing, LLC; "6th generation plasterers serving St. Louis".
+- Hours: Monday to Friday, 9 am to 3 pm. Closed weekends. No emergency or after-hours calls (was Mon–Sat 8–5).
+- Payment: cash, check, Venmo, Cash App, Zelle (the card and PayPal icons from the old site are gone).
+- Insurance: fully insured, with workers' compensation and liability. Guarantee: one year on workmanship. Free estimates, no prices online.
+- Texts OK at (314) 726-6359. Email plasteringandtuckpointing@gmail.com.
+- Service area, Missouri only: Clayton (63105), Richmond Heights, Kirkwood, Webster Groves and Rock Hill, University City (63130), Lindell and the Forest Park area (63112), Ladue (63124), Chesterfield (63005), Sappington (63126), Affton (63123), South City and Tower Grove (63139), Eureka, Washington, Union. The street address is **not** shown, as the client asked.
+- Services: plaster repair and restoration, water-damaged plaster, texture matching, cornices and medallions, architectural detail, historic plaster, tuckpointing, masonry and brickwork, brick laying, hearth repair, stucco, EIFS, waterproofing, caulking, glass block. **Drywall is excluded** (the client asked us not to advertise it). It appears nowhere: copy, alt text, schema or meta. Cement board, stone veneer and the property-manager pitch from the old site were dropped because the intake doesn't list them.
+- Competitors named in the intake are never mentioned.
+- History: Maurice J. "Moe" Dalton worked for Adams & Williamson Tuckpointing & Plastering, then started Clayton. His children Dennis, Maurice "Patrick", Brian and Tina worked in it. Moe died in 1988 and Dennis led through the '90s and 2000s, working with his son Adam and nephew Jesse. LLC formed 2004. Dennis died in 2012 and Jesse took the lead. Since 2024 it has been run by Jesse Dalton Mohan and his son Michael Maurice Mohan, who joined full time after high school in 2026. All of this is in "The family trade" section, with a milestone grid.
+- Craftsmanship: new "How it's done right" section explaining plaster coats, tuckpointing, masonry and stucco/EIFS layers. It's written as standard trade practice, marked for Jesse to check.
+- Logos: 01C seal in the footer, contact page and favicon; 06 lockup (rebuilt with the left-handed guy, compact 06c version) in the header.
+- New pages: `/gallery` (61 photos in three sections, before/after pairs side by side) and `/contact` (quote form with photo upload). The header has a mobile menu.
+
+**Intake photos** (57 links, all downloaded; 38 used, in `src/assets/intake/`)
+
+- Kept: 1 heritage (the 1973 Adams & Williamson newspaper ad, cropped to the ad), 10 plaster, 17 stucco/EIFS, 3 tuckpointing, 7 masonry. Max 1600px, JPEG q80. HEIC files converted with pillow-heif.
+- Edited: #04 house number blurred; #36 address plaque blurred; #53 cropped to remove a street sign and a passer-by; #01 cropped to the ad.
+- Dropped, with reason: #51 skim-coat collage (drywall, excluded); #20 collage showing house numbers and a plate; #57 house number; #48 truck lettering says "5th Generation" (conflicts with 6th); #15, #16, #26 a person is the main subject or the job is unclear; #24, #29 people/shop interior; #28 logo only; #17 a bank's branding is the subject; #46, #47 only 320px; #08, #13, #25, #31, #42, #45, #54 duplicates or weaker versions of kept shots.
+- Captions use no street names from filenames. Each photo's original filename is logged as `source` in `src/data/projects.ts`.
+
+**Still open (shown on the page as "Owner to confirm")**
+
+1. Start year: the intake says 1970, and also "family owned and operated since 1960s". The 1973 ad shows Moe still at Adams & Williamson that year, which also sits oddly with a 1970 start. The site names no start year until this is settled.
+2. Generations: the site counts Michael as the sixth generation (the old site said "5th generation" before he joined). The family needs to confirm, and name the plasterers before Moe if they want them listed.
+3. Who "T. Dalton" in the 1973 ad is, if they'd like him named.
+4. Yelp page link (the intake says they have Yelp reviews).
+5. Google reviews: review count, plus 2–3 reviews to feature (needs a signed-in Google view, or the family can send them).
+6. Jesse to read the craft notes and correct anything that isn't how Clayton does it.
+7. Older items still open: who's in the old crew photo; the Park Royal ballroom details and OK to name the building; the raking-light hallway story; Privacy/Terms/Accessibility drafts for owner review.
+
+**Quote form: needed before launch**
+
+The form at `/contact` posts to `/api/quote`, which emails the request and photos through Resend. Until these environment variables are set in Vercel, it returns "not connected" and the page shows call/text/email buttons instead:
+
+- `RESEND_API_KEY`: a Resend API key
+- `QUOTE_TO`: where requests go (plasteringandtuckpointing@gmail.com)
+- `QUOTE_FROM`: a sender on a domain verified in Resend (e.g. `estimates@<their domain>`). Needs the launch domain's DNS.
+
+Photos are shrunk in the browser to 1600px JPEGs: 5 at most, 4 MB total. The form has a hidden honeypot field for spam.
 
 ## Sources checked
 
@@ -15,7 +61,7 @@ Gathered 9 Nov 2026. Direction A ("The Pattern Book") built the same day.
 | Google Business Profile (share.google link from Aaron) | Limited view only. Reviews and count need a sign-in. | 4.4 stars, "Plasterer", Monday hours 8 AM–4 PM. **Still need:** review count and 2–3 reviews (name + date). |
 | Instagram | None found | n/a |
 
-## Facts (source)
+## Facts (source, Nov 2026; see the intake above for current facts)
 
 - Legal name: Clayton Plastering & Tuckpointing, LLC (BBB). Incorporated 3/5/2004 (BBB).
 - Phone (314) 726-6359 (site, BBB, FB lists it as "Mobile"). Email plasteringandtuckpointing@gmail.com (site, FB).
@@ -38,6 +84,8 @@ Gathered 9 Nov 2026. Direction A ("The Pattern Book") built the same day.
 ## Claims from the current site we will NOT repeat without proof
 
 "St. Louis' Choice", "100% satisfaction guarantee", "renovated thousands of business exteriors", "featured in St. Louis Magazine's top ten homes", "served Habitat for Humanity", "finest materials", "second to none".
+
+Update, 19 Dec 2026: two intake photos the family sent are named for a Habitat for Humanity build ("HabitiatForHumanity.jpg", "Foam is up ofr HabitiatForHumanity.jpg"), so those two captions name it. The rest of this list still stays off the site.
 
 ## Reviews (word for word)
 
@@ -74,7 +122,7 @@ What Clayton must not look like:
 - Stock: the current site has a GettyImages file. Dropped.
 - Logo: 220px raster, too small. Propose a text wordmark in their green.
 
-## Built: what's real vs placeholder
+## Built: what's real vs placeholder (Nov 2026 list; the current list is under "Still open" above)
 
 Every `TODO(client)` in `src/data/` shows on the page as an "Owner to confirm" pencil note:
 
@@ -92,6 +140,16 @@ Every `TODO(client)` in `src/data/` shows on the page as an "Owner to confirm" p
 - Park Royal ballroom job details, and OK to name the building
 - Story of the raking-light / scored-stone hallway job
 - Privacy, Terms and Accessibility pages: drafts for owner review
+
+## QA (19 Dec 2026, local production build, after the intake update)
+
+- axe-core (WCAG 2.2 AA + best practice), 6 pages (/, /gallery, /contact, /privacy, /terms, /accessibility) × 375px and 1280px: **0 violations**. One "needs review" on /contact is the form's status-message region, which is empty until the form is sent.
+- Keyboard: 52 tab stops at 1280px and 49 at 375px. Every stop has a visible focus outline, none are hidden behind the sticky header or call bar, and all targets are 44px or more.
+- Reflow: no sideways scroll at 320px or at 200% zoom (640px). Below 352px the header lockup shrinks and the call button goes icon-only (labelled "Call" for screen readers).
+- Header checked at 320, 375, 1024 and 1280px. The mobile menu opens and closes by tap, Escape and outside tap.
+- Greps: no drywall, stock-photo hosts, competitor names, street address or "5th generation" anywhere in `src/`.
+- `/api/quote` with no keys set returns 503 `not-connected`, as intended.
+- One heading outline: one h1 per page, h2 per section, h3/h4 inside.
 
 ## QA (9 Nov 2026, local production build)
 
