@@ -46,8 +46,20 @@ The family picked **01C** as the main logo (website body and footer) and **06** 
 |---|---|---|
 | 06b | Lockup, left-handed | Full lockup with phone line and "St. Louis, MO · Sixth generation". For print, signs and the truck |
 | 06c | Lockup, header | Compact version for the website header: guy, rule, CLAYTON, PLASTERING & TUCKPOINTING. No small text, so it stays legible at 44px tall |
+| 06d | Lockup, light | 06c for dark backgrounds: cream lettering, sage rule, and a cream keyline around the guy (as in 01C) so his outline doesn't sink into dark green |
 
 The site uses `src/assets/brand/lockup-header.png` (from 06c) and `src/assets/brand/seal.png` (from 01C). The favicon and Apple touch icon are cut from the seal.
+
+## Client logo package
+
+`source/client_package.py` builds the files handed to the family (21 Dec 2026): the 01C seal, the 06c lockup and the 06d light lockup, each as SVG, PDF, EPS, transparent PNGs (4 sizes) and a JPG, plus `README.txt` and a one-page `Logo-Guide.pdf` (uses, which file to send, colors, do's and don'ts). It writes a folder and a zip; the output isn't kept in the repo.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install cairosvg pillow
+.venv/bin/python brand/logo-options/source/client_package.py <outdir>
+```
+
+The seal's plaster and brick texture uses transparency, which EPS can't store, so in the seal's EPS that area is a 600 dpi image. PDF and SVG keep it fully vector, so the guide tells printers to use the PDF.
 
 ## Files
 

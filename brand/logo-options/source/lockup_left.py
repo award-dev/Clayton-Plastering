@@ -21,10 +21,10 @@ def full():
     b.append(small("ST. LOUIS, MO  ·  SIXTH GENERATION", 1700, 462, 24, fill=DEEP, anchor="end", track=0.24)[0])
     return svg(W, H, "".join(b))
 
-def header(name_fill=INK, sub_fill=INK, rule=GREEN):
+def header(name_fill=INK, sub_fill=INK, rule=GREEN, keyline=None):
     W, H = 1500, 420
     h = 400
-    b = [guy_left_c(10 + FW * h / FH / 2, 10 + h / 2, h)]
+    b = [guy_left_c(10 + FW * h / FH / 2, 10 + h / 2, h, keyline=keyline)]
     gw = FW * h / FH
     x = 10 + gw + 40
     b.append(f'<rect x="{x:.0f}" y="40" width="7" height="340" fill="{rule}"/>')
@@ -34,5 +34,8 @@ def header(name_fill=INK, sub_fill=INK, rule=GREEN):
     return svg(W, H, "".join(b))
 
 if __name__ == "__main__":
-    for slug, s in (("06b-lockup-left-handed", full()), ("06c-lockup-header", header())):
+    # 06d: 06c for dark backgrounds (deep green, truck doors, shirts): cream lettering and rule, and a
+    # cream keyline around the guy (as in the 01C seal) so his dark outline doesn't sink into the background.
+    reversed_ = header(name_fill=CREAM, sub_fill=CREAM, rule=SAGE, keyline=(CREAM, 9))
+    for slug, s in (("06b-lockup-left-handed", full()), ("06c-lockup-header", header()), ("06d-lockup-reversed", reversed_)):
         open(os.path.join(OUT, f"{slug}.svg"), "w").write(s); print("wrote", slug, len(s))
