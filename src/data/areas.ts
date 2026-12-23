@@ -4,7 +4,7 @@ import { intake, photos, type Photo } from "./projects";
 // One page per town in the client's service area (intake, Dec 2026), at /areas/<slug>.
 // The town list, ZIPs and order come from business.serviceTowns. Never add a town the client didn't list.
 //
-// "homes" and "needs" are general, public descriptions of each area's housing, written for the preview so each
+// "homes" and "needs" are general, public descriptions of each area's housing, written for the site so each
 // page is useful on its own. They are not claims about Clayton's past jobs. Only `localPhotos` were taken in that
 // town (the town is in the client's own filename); `photos` are labelled as work from around St. Louis.
 

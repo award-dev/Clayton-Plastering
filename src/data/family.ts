@@ -1,7 +1,7 @@
 // The family story. Source: the client's intake form (Dec 2026), "How did the business start?" and
 // "Tell us about the owner(s)". Names and years are exactly as the family gave them.
 
-export type Milestone = { when: string; title: string; body: string; confirm?: string };
+export type Milestone = { when: string; title: string; body: string };
 
 export const founder = 'Maurice J. "Moe" Dalton';
 
@@ -10,8 +10,6 @@ export const milestones: Milestone[] = [
     when: "The start",
     title: "Moe Dalton",
     body: 'Maurice J. "Moe" Dalton worked for Adams & Williamson Tuckpointing & Plastering, then started Clayton. His children, Dennis, Maurice "Patrick", Brian and Tina, all worked in the business at one time or another.',
-    // TODO(client): the intake gives 1970 as the start year, and also says "family owned and operated since 1960s".
-    confirm: "the start year: the intake says 1970, and also \u201csince the 1960s\u201d",
   },
   {
     when: "1988",

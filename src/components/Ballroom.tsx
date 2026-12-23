@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import { photos } from "@/data/projects";
 
-import { Confirm } from "./Confirm";
 
 const steps = [
   { photo: photos.corniceDamaged, label: "Where the ornament had let go." },
@@ -31,9 +30,6 @@ export function Ballroom() {
             </p>
             <p className="text-muted">
               Same trade as patching a hallway. More patience, taller ladder.
-            </p>
-            <p>
-              <Confirm>job details, and that we can name the building</Confirm>
             </p>
           </div>
         </div>

@@ -1,7 +1,6 @@
 import { business } from "@/data/business";
 import { reviews } from "@/data/reviews";
 
-import { Confirm } from "./Confirm";
 import { StarIcon } from "./Icons";
 
 export function Reviews() {
@@ -88,9 +87,6 @@ export function Reviews() {
                 </figcaption>
               </figure>
             ))}
-            <p>
-              <Confirm>Google review count, plus 2–3 Google reviews to feature</Confirm>
-            </p>
           </div>
         </div>
       </div>

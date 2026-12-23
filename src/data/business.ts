@@ -1,5 +1,5 @@
 // Everything the page says about the business lives here.
-// Facts carry their source. Unknowns are marked TODO(client) and render as "Owner to confirm".
+// Facts carry their source. Unknowns are marked TODO(client) and left off the site.
 // First gathered November 2026 from the website, BBB, Facebook and Google.
 // Updated 19 December 2026 from the client's intake form (filled in by Sandra Mohan). Where the intake and the
 // older sources disagree, the intake wins.
@@ -19,7 +19,7 @@ export const business = {
   phoneE164: "+13147266359",
   // Source: intake.
   email: "plasteringandtuckpointing@gmail.com",
-  // Source: website. Used only for schema and links, never as the preview's own address.
+  // Source: website. Used only for schema and links, never shown on the site.
   currentWebsite: "https://www.claytonplasteringandtuckpointing.com",
   city: "St. Louis",
   region: "MO",
@@ -110,9 +110,5 @@ export function smsHref(body?: string) {
 
 export const TEXT_A_PHOTO = "Hi Clayton Plastering, I have a wall that needs a look. Photo attached.";
 
-export const preview = {
-  studio: "Elward Digital Co. LLC",
-  year: 2026,
-  disclaimer:
-    "Concept preview by Elward Digital Co. LLC, made for review by Clayton Plastering & Tuckpointing. Not the official Clayton Plastering & Tuckpointing website. Photos and clips are Clayton Plastering & Tuckpointing's own, from their website, Facebook page and the photos the family sent in, and will be removed on request. Reviews are quoted exactly as posted on Facebook.",
-};
+/** Copyright year, taken at build time. */
+export const YEAR = new Date().getFullYear();

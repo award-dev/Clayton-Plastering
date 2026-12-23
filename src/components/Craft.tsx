@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import { craft } from "@/data/craft";
 
-import { Confirm } from "./Confirm";
 
 export function Craft() {
   return (
@@ -48,9 +47,6 @@ export function Craft() {
           ))}
         </div>
 
-        <p className="mt-12">
-          <Confirm>Jesse to read these craft notes and correct anything that isn&rsquo;t how Clayton does it</Confirm>
-        </p>
       </div>
     </section>
   );

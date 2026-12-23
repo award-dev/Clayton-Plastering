@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   // Inner pages set only their own part; the brand is added here. Keep page parts under ~38 characters.
   title: { default: title, template: "%s | Clayton Plastering" },
   description,
-  // Preview: never indexed, followed or archived (also sent as X-Robots-Tag and in robots.txt).
+  // Non-production builds: never indexed, followed or archived (also sent as X-Robots-Tag and in robots.txt).
   // At launch, SITE_INDEXABLE=true switches all three. See src/data/site.ts.
   robots: INDEXABLE
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }

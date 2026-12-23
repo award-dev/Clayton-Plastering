@@ -3,7 +3,6 @@ import Image from "next/image";
 import { business, smsHref, telHref } from "@/data/business";
 import { photos } from "@/data/projects";
 
-import { Confirm } from "./Confirm";
 import { CorniceRule } from "./CorniceRule";
 import { CameraIcon, PhoneIcon, StarIcon } from "./Icons";
 
@@ -82,7 +81,7 @@ export function Hero() {
                
               />
               <figcaption className="plate-caption">
-                <span className="plate-no">Then.</span> An old plastering crew, from the company&rsquo;s own photos.
+                <span className="plate-no">Then.</span> An old plastering crew, white clothes and all.
               </figcaption>
             </figure>
             <figure className="plate settle settle-2 col-span-5 lg:col-span-5">
@@ -99,9 +98,6 @@ export function Hero() {
               </figcaption>
             </figure>
           </div>
-          <p className="mt-6 text-right">
-            <Confirm>who&rsquo;s in the old crew photo, and the year</Confirm>
-          </p>
         </div>
       </div>
     </section>

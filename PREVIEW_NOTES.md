@@ -2,7 +2,17 @@
 
 Gathered 9 Nov 2026. Direction A ("The Pattern Book") built the same day.
 
-**Preview handling:** the owner said yes. Sandra Mohan sent the completed website intake on **19 Dec 2026**, so the 30-day deletion rule no longer applies. The preview stays `noindex` until launch.
+**Preview handling:** the owner said yes. Sandra Mohan sent the completed website intake on **19 Dec 2026**, so the 30-day deletion rule no longer applies. The site launched on 23 Dec 2026 (see below).
+
+## Launch, 23 Dec 2026 (supersedes the preview notes below)
+
+The site is live at https://www.claytonplasteringandtuckpointing.com (the apex domain redirects to www; the old `clayton-plastering-preview.vercel.app` address 308-redirects there too).
+
+- **Indexing:** production deploys on Vercel are indexed by default (`VERCEL_ENV=production`): meta robots `index, follow`, no `X-Robots-Tag`, robots.txt allows `/` and lists the sitemap. Branch previews and local builds stay noindex. `SITE_INDEXABLE=false` in Vercel turns indexing off again; `NEXT_PUBLIC_SITE_URL` overrides the canonical domain.
+- **Removed:** every "Owner to confirm" note (and the component), the preview disclaimer in the footer, "draft" labels on Privacy/Terms/Accessibility (effective 23 Dec 2026), and the line "In the reviews, customers mention Jesse and Matt by name. That's how a family business gets talked about." Photo captions no longer say "from the company's own photos".
+- **Still open, now off the site:** the open items listed under the intake below (start year, generations, T. Dalton, old crew photo, Park Royal, raking-light story, Google reviews, Yelp/Instagram links, Jesse's read of the craft and service copy) are no longer shown anywhere. The site names no start year.
+- **Quote form:** the contact page shows the form only when `RESEND_API_KEY`, `QUOTE_TO` and `QUOTE_FROM` are set in Vercel (then redeploy). Until then it shows "Text or email us your photos" with text and email buttons, so nobody fills in a form that can't send. `QUOTE_FROM` needs the domain verified in Resend (DNS records at the domain's DNS host).
+- **Still to do after launch:** Google Search Console + sitemap submission, the Google Business Profile website link, 301s from any old-site URLs that had traffic, and matching name/phone/website on Yelp, BBB, Angi, Nextdoor, Thumbtack and Facebook.
 
 ## Client intake, 19 Dec 2026 (supersedes the older facts below)
 

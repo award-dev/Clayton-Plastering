@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import { photos } from "@/data/projects";
 
-import { Confirm } from "./Confirm";
 
 export function RakingLight() {
   return (
@@ -37,9 +36,6 @@ export function RakingLight() {
               </figure>
             ))}
           </div>
-          <p className="mt-6">
-            <Confirm>the story of this job</Confirm>
-          </p>
         </div>
       </div>
     </section>

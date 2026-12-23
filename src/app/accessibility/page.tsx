@@ -4,14 +4,14 @@ import { LegalPage } from "@/components/LegalPage";
 import { business, mailHref, telHref } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: "Accessibility (draft)",
+  title: "Accessibility",
   alternates: { canonical: "/accessibility" },
   description: `Accessibility statement for the ${business.legalName} website: what we've done, known limits, and how to reach us for help.`,
 };
 
 export default function Accessibility() {
   return (
-    <LegalPage title="Accessibility" updated="November 2026">
+    <LegalPage title="Accessibility" updated="December 23, 2026">
       <p>
         We want everyone to be able to use this website, including people who use screen readers, keyboards, magnification or voice control. Our
         goal is to meet the Web Content Accessibility Guidelines (WCAG) 2.2, level AA.
@@ -25,7 +25,7 @@ export default function Accessibility() {
         <li>The page works when zoomed to 200% and on narrow screens.</li>
       </ul>
       <h2>Last tested</h2>
-      <p>November 2026, with automated checks (axe-core, Lighthouse) and a manual keyboard pass.</p>
+      <p>December 2026, with automated checks (axe-core, Lighthouse) and a manual keyboard pass.</p>
       <h2>Tell us about a problem</h2>
       <p>
         If something on this site doesn&rsquo;t work for you, call <a href={telHref}>{business.phone}</a> or email{" "}

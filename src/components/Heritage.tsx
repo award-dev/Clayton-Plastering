@@ -3,8 +3,6 @@ import Image from "next/image";
 import { milestones, reasons } from "@/data/family";
 import { intake, photos } from "@/data/projects";
 
-import { Confirm } from "./Confirm";
-
 const gens = ["I", "II", "III", "IV", "V", "VI"];
 
 export function Heritage() {
@@ -25,9 +23,6 @@ export function Heritage() {
             <p>
               Hawk, trowel, lime and sand: the tools haven&rsquo;t changed much. Neither has the patience. Six generations of plasterers learned
               the same thing: do it the way the house was built, and the repair disappears.
-            </p>
-            <p className="text-muted">
-              In the reviews, customers mention Jesse and Matt by name. That&rsquo;s how a family business gets talked about.
             </p>
           </div>
 
@@ -52,16 +47,13 @@ export function Heritage() {
               <span className="font-semibold text-green">VI: Michael, on the scaffold now</span>
             </div>
           </div>
-          <p className="mt-6">
-            <Confirm>that Michael is the sixth generation, and the names of the plasterers before Moe</Confirm>
-          </p>
         </div>
 
         <figure className="plate lg:order-1 lg:col-span-7" style={{ transform: "rotate(0.6deg)" }}>
           <Image src={photos.oldCrew.src} alt={photos.oldCrew.alt} sizes="(min-width: 1024px) 52vw, 92vw" className="h-auto w-full" />
           <figcaption className="plate-caption">
             <span className="plate-no mr-1">Plate IX.</span>
-            An old plastering crew, white clothes and all. From the company&rsquo;s own photos.
+            An old plastering crew, white clothes and all.
           </figcaption>
         </figure>
       </div>
@@ -77,11 +69,6 @@ export function Heritage() {
               <span className="plate-no text-3xl leading-none">{m.when}</span>
               <h4 className="mt-3 font-display text-2xl font-semibold leading-tight">{m.title}</h4>
               <p className="mt-2 text-ink">{m.body}</p>
-              {m.confirm && (
-                <p className="mt-4">
-                  <Confirm>{m.confirm}</Confirm>
-                </p>
-              )}
             </li>
           ))}
         </ol>
@@ -109,9 +96,6 @@ export function Heritage() {
               </div>
             ))}
           </dl>
-          <p className="mt-6">
-            <Confirm>who T. Dalton in the 1973 ad is, if you&rsquo;d like him named</Confirm>
-          </p>
         </div>
       </div>
     </section>

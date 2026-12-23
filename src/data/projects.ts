@@ -74,7 +74,7 @@ export type Photo = {
   src: StaticImageData;
   alt: string;
   caption?: string;
-  /** Exact URL the asset came from. Every photo on this preview is the client's own. */
+  /** Exact URL the asset came from. Every photo on this site is the client's own. */
   source: string;
   /** Pairs before/after shots of the same job. */
   pair?: string;
@@ -589,7 +589,7 @@ export type Clip = {
   source: string;
 };
 
-// Audio stripped from every clip. Originals had unknown audio, so the preview plays them silent.
+// Audio stripped from every clip. Originals had unknown audio, so the site plays them silent.
 export const clips: Clip[] = [
   {
     src: "/video/water-damaged-wall-2018.mp4",

@@ -5,7 +5,7 @@ import { intake, photos, type GalleryItem, type Photo } from "./projects";
 //
 // Facts about the business come from the intake, the old website or the family's own photos.
 // "Signs", "how it's done" and FAQ answers are plain explanations of standard trade practice written for the
-// preview; none of it is a claim about prices, speed or products.
+// site; none of it is a claim about prices, speed or products.
 // TODO(client): Jesse to read every service page over and correct anything that isn't how Clayton does it.
 
 export type ServicePage = {

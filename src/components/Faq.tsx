@@ -1,6 +1,5 @@
 import { faqs } from "@/data/faq";
 
-import { Confirm } from "./Confirm";
 
 export function Faq() {
   return (
@@ -22,7 +21,7 @@ export function Faq() {
                 </span>
               </summary>
               <div className="pb-5 pr-10 text-[1.0625rem]">
-                {f.confirm ? <Confirm>{f.confirm}</Confirm> : <p>{f.a}</p>}
+                <p>{f.a}</p>
               </div>
             </details>
           ))}

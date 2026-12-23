@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ClosingCta } from "@/components/ClosingCta";
-import { Confirm } from "@/components/Confirm";
 import { CorniceRule } from "@/components/CorniceRule";
 import { GalleryFigure, isPair, PhotoColumns } from "@/components/GalleryFigure";
 import { HeroCtas } from "@/components/HeroCtas";
@@ -132,7 +131,6 @@ export default async function ServicePageView({ params }: { params: Promise<{ sl
                   </li>
                 ))}
               </ol>
-              <Confirm className="mt-6">Jesse to read this page over and correct anything that isn&rsquo;t how Clayton does it</Confirm>
             </div>
           </div>
         </section>

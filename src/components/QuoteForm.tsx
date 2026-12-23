@@ -217,9 +217,9 @@ export function QuoteForm() {
         {note && state !== "not-connected" && <p className={state === "error" ? "font-semibold text-sepia-ink" : "text-muted"}>{note}</p>}
         {state === "not-connected" && (
           <div className="border-l-4 border-sepia bg-plaster p-5">
-            <p className="font-semibold">This preview&rsquo;s form isn&rsquo;t connected to email yet.</p>
+            <p className="font-semibold">The form couldn&rsquo;t send just now.</p>
             <p className="mt-1">
-              When the site launches it will send straight to {business.email}. Until then, please call, text your photos or email.
+              Please call, text your photos or email {business.email} instead.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <a href={telHref} className="btn btn-primary">

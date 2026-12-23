@@ -1,9 +1,8 @@
 // Answers stick to what the business has said: the intake form (Dec 2026) first, then the website, BBB and Facebook.
-// Anything not confirmed is flagged with `confirm`.
 
 import { business } from "./business";
 
-export type Faq = { q: string; a: string; confirm?: string };
+export type Faq = { q: string; a: string };
 
 const towns = business.serviceTowns.map((t) => t.name);
 

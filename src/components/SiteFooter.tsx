@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import seal from "@/assets/brand/seal.png";
 import { areaHref, areas } from "@/data/areas";
-import { business, mailHref, preview, telHref } from "@/data/business";
+import { business, mailHref, telHref, YEAR } from "@/data/business";
 import { serviceHref, servicePages } from "@/data/servicePages";
 
 const pages = [
@@ -96,12 +96,9 @@ export function SiteFooter() {
             </li>
           </ul>
         </nav>
-        <div className="mt-4 grid gap-2 text-[0.8125rem] leading-relaxed lg:grid-cols-12 lg:gap-10">
-          <p className="lg:col-span-4">
-            © {preview.year} {business.legalName}
-          </p>
-          <p className="lg:col-span-8">{preview.disclaimer}</p>
-        </div>
+        <p className="mt-4 text-[0.8125rem]">
+          © {YEAR} {business.legalName}
+        </p>
       </div>
     </footer>
   );

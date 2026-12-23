@@ -1,6 +1,6 @@
 import { intake, type Photo } from "./projects";
 
-// "The craft": plain explanations of how each trade is done properly, written for this preview from standard
+// "The craft": plain explanations of how each trade is done properly, written for this site from standard
 // trade practice. Nothing here is a claim about prices, products or speed.
 // TODO(client): Jesse to read these over and correct anything that isn't how Clayton does it.
 

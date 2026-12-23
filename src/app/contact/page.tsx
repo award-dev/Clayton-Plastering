@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PhoneIcon, TextIcon } from "@/components/Icons";
 import { business, mailHref, smsHref, telHref, TEXT_A_PHOTO } from "@/data/business";
+import { FORM_CONNECTED } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Free Estimate & Contact",
@@ -33,7 +34,26 @@ export default function ContactPage() {
                 Tell us where the job is and send a few photos. We&rsquo;ll look them over and set up a free estimate. No prices online, no obligation.
               </p>
               <div className="plate mt-8 p-5 sm:p-7">
-                <QuoteForm />
+                {FORM_CONNECTED ? (
+                  <QuoteForm />
+                ) : (
+                  <div>
+                    <h2 className="text-2xl font-semibold">Text or email us your photos.</h2>
+                    <p className="mt-2">
+                      Send a few photos of the wall, chimney or stucco, the town or ZIP, and a line about what&rsquo;s wrong. We&rsquo;ll get back to you to set
+                      up a free estimate.
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      <a href={smsHref(TEXT_A_PHOTO)} className="btn btn-primary">
+                        <TextIcon />
+                        Text a photo
+                      </a>
+                      <a href={mailHref} className="btn btn-ghost">
+                        Email {business.email}
+                      </a>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 

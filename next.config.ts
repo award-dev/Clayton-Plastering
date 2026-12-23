@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
-// Preview builds must never be indexed. The header covers every route and file,
-// including images and video, on top of the meta tag and robots.txt.
-// At launch, SITE_INDEXABLE=true drops the header (see src/data/site.ts).
-const INDEXABLE = process.env.SITE_INDEXABLE === "true";
+// Non-production builds must never be indexed. The header covers every route and file,
+// including images and video, on top of the meta tag and robots.txt. Same rule as src/data/site.ts.
+const INDEXABLE =
+  process.env.SITE_INDEXABLE === "true" || (process.env.VERCEL_ENV === "production" && process.env.SITE_INDEXABLE !== "false");
+
+// The old Vercel address sends visitors (and search engines) to the real domain.
+const OLD_HOST = "clayton-plastering-preview.vercel.app";
+const LIVE = "https://www.claytonplasteringandtuckpointing.com";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -12,6 +16,9 @@ const nextConfig: NextConfig = {
     deviceSizes: [375, 480, 640, 768, 960, 1280, 1600],
     imageSizes: [96, 160, 240, 320],
     qualities: [70, 75, 80],
+  },
+  async redirects() {
+    return [{ source: "/:path*", has: [{ type: "host", value: OLD_HOST }], destination: `${LIVE}/:path*`, permanent: true }];
   },
   async headers() {
     return [

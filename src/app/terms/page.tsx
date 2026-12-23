@@ -4,15 +4,15 @@ import { LegalPage } from "@/components/LegalPage";
 import { business, mailHref, telHref } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: "Terms of Use (draft)",
+  title: "Terms of Use",
   alternates: { canonical: "/terms" },
-  description: `Terms for using the ${business.legalName} website: photos, content, estimates and links. Draft for owner review before launch.`,
+  description: `Terms for using the ${business.legalName} website: our photos and content, free estimates, links to other sites, and the Missouri law that applies.`,
 };
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of Use" updated="November 2026">
-      <p>By using this website you agree to these terms. Effective date: to be set at launch.</p>
+    <LegalPage title="Terms of Use" updated="December 23, 2026">
+      <p>By using this website you agree to these terms. Effective date: December 23, 2026.</p>
       <h2>Information on this site</h2>
       <p>
         We try to keep what&rsquo;s here accurate, but it&rsquo;s general information, not a quote. Every job is priced after we see it. Photos show past work
