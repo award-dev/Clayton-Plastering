@@ -87,7 +87,7 @@ Tested locally with both set: robots.txt allows `/` and blocks `/api/`, the meta
 
 1. Confirm the family owns the domain (it's registered at Thryv; Sandra wasn't sure). Point it at Vercel.
 2. Set `NEXT_PUBLIC_SITE_URL` and `SITE_INDEXABLE=true` in Vercel, then redeploy.
-3. Add 301 redirects from the old site's page URLs to the matching new pages, so their Google history carries over.
+3. Done 24 Dec 2026: the old site's addresses (/services, /commercial-services, /contact-us, plus common ones like /about-us and /testimonials) redirect permanently to the matching new pages (next.config.ts).
 4. Add the site to Google Search Console and submit `/sitemap.xml`.
 5. Set the Google Business Profile website link to the new site, and check its categories and service area match the 14 towns.
 6. Make the name, phone and website match exactly on Yelp, BBB, Angi, Nextdoor, Thumbtack and Facebook.
