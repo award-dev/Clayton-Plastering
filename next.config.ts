@@ -18,7 +18,34 @@ const nextConfig: NextConfig = {
     qualities: [70, 75, 80],
   },
   async redirects() {
-    return [{ source: "/:path*", has: [{ type: "host", value: OLD_HOST }], destination: `${LIVE}/:path*`, permanent: true }];
+    // Addresses from the family's previous website (Google still lists /services, /commercial-services
+    // and /contact-us), plus the usual guesses, sent to the closest new page so search history carries over.
+    const OLD_PAGES: [string, string][] = [
+      ["/contact-us", "/contact"],
+      ["/commercial-services", "/services/eifs"],
+      ["/residential-services", "/services"],
+      ["/about", "/#family"],
+      ["/about-us", "/#family"],
+      ["/testimonials", "/#reviews"],
+      ["/reviews", "/#reviews"],
+      ["/faq", "/#faq"],
+      ["/photo-gallery", "/gallery"],
+      ["/photos", "/gallery"],
+      ["/our-work", "/gallery"],
+      ["/projects", "/gallery"],
+      ["/service-area", "/areas"],
+      ["/service-areas", "/areas"],
+      ["/plastering", "/services/plaster-repair"],
+      ["/tuckpointing", "/services/tuckpointing"],
+      ["/stucco", "/services/stucco"],
+      ["/eifs", "/services/eifs"],
+      ["/home", "/"],
+      ["/index.html", "/"],
+    ];
+    return [
+      { source: "/:path*", has: [{ type: "host", value: OLD_HOST }], destination: `${LIVE}/:path*`, permanent: true },
+      ...OLD_PAGES.map(([source, destination]) => ({ source, destination, permanent: true })),
+    ];
   },
   async headers() {
     return [
