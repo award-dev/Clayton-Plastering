@@ -90,6 +90,8 @@ export async function POST(req: Request) {
   });
 
   if (!res.ok) {
+    // Resend's reason (no secrets in it), so a failed send shows up in the Vercel runtime logs.
+    console.error("quote form: Resend refused the email", res.status, (await res.text().catch(() => "")).slice(0, 500));
     return NextResponse.json({ error: `The form couldn't send right now. Please call or text ${business.phone}.` }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
