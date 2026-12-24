@@ -81,7 +81,7 @@ export function Hero() {
                
               />
               <figcaption className="plate-caption">
-                <span className="plate-no">Then.</span> An old plastering crew, white clothes and all.
+                <span className="plate-no">Then.</span> Our family&rsquo;s plastering crew, white clothes and all.
               </figcaption>
             </figure>
             <figure className="plate settle settle-2 col-span-5 lg:col-span-5">

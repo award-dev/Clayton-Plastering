@@ -95,8 +95,8 @@ const INTAKE = "Client intake form, Dec 2026: ";
 export const photos = {
   oldCrew: {
     src: oldCrew,
-    alt: "Old sepia photograph of a plastering crew in white work clothes, one man holding a hawk overhead",
-    caption: "An old plastering crew, from the current Clayton Plastering website.",
+    alt: "Old sepia photograph of the family's plastering crew in white work clothes, one man holding a hawk overhead",
+    caption: "Our family's plastering crew, white clothes and all.",
     source: `${SITE}Stucco_--_Exterior-Clayton_Plastering-Saint_Louis-025-2880w+%281%29.jpg`,
   },
   corniceRestored: {

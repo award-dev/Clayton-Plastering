@@ -53,7 +53,7 @@ export function Heritage() {
           <Image src={photos.oldCrew.src} alt={photos.oldCrew.alt} sizes="(min-width: 1024px) 52vw, 92vw" className="h-auto w-full" />
           <figcaption className="plate-caption">
             <span className="plate-no mr-1">Plate IX.</span>
-            An old plastering crew, white clothes and all.
+            Our family&rsquo;s plastering crew, white clothes and all.
           </figcaption>
         </figure>
       </div>
