@@ -8,6 +8,8 @@ import { business } from "@/data/business";
 //   QUOTE_TO         where requests go (the intake says plasteringandtuckpointing@gmail.com)
 //   QUOTE_FROM       a sender on a domain verified in Resend, e.g. "Clayton website <quotes@claytonplasteringandtuckpointing.com>"
 // Until they're set, this answers 503 and the form shows call / text / email instead.
+// Optional: PORTAL_LEADS_URL (the client portal's "/leads/<site key>" address) also files each
+// request in the portal's Messages inbox. Photos stay in the email only.
 
 export const runtime = "nodejs";
 
@@ -89,10 +91,28 @@ export async function POST(req: Request) {
     }),
   });
 
+  const emailed = res.ok;
+  const filed = await toPortal({ Name: name, Phone: phone, Email: email, Address: address, Message: message, Photos: files.length ? `${files.length} attached to the email` : "none", _page: req.headers.get("referer") ?? "", ...(emailed ? { _notified: "1" } : {}) });
+  if (!emailed && filed) return NextResponse.json({ ok: true }); // the portal emails them instead
+
   if (!res.ok) {
     // Resend's reason (no secrets in it), so a failed send shows up in the Vercel runtime logs.
     console.error("quote form: Resend refused the email", res.status, (await res.text().catch(() => "")).slice(0, 500));
     return NextResponse.json({ error: `The form couldn't send right now. Please call or text ${business.phone}.` }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
+}
+
+/** Files the request in the client portal's inbox. Never blocks the email: a portal hiccup returns false. */
+async function toPortal(fields: Record<string, string>): Promise<boolean> {
+  const url = process.env.PORTAL_LEADS_URL;
+  if (!url) return false;
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(Object.entries(fields).filter(([, v]) => v))), signal: AbortSignal.timeout(5000) });
+    if (!r.ok) console.error("quote form: portal refused the lead", r.status);
+    return r.ok;
+  } catch (e) {
+    console.error("quote form: portal unreachable", e instanceof Error ? e.message : e);
+    return false;
+  }
 }
