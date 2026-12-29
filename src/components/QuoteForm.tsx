@@ -4,14 +4,14 @@ import { useId, useRef, useState } from "react";
 
 import { business, mailHref, smsHref, telHref, TEXT_A_PHOTO } from "@/data/business";
 
-import { CameraIcon, PhoneIcon, TextIcon } from "./Icons";
+import { CameraIcon, PhoneIcon, TextIcon, TickIcon } from "./Icons";
 
 const MAX_PHOTOS = 5;
 const MAX_EDGE = 1600;
 const MAX_TOTAL = 4 * 1024 * 1024; // stays under the hosting platform's request limit
 
 type Shot = { id: string; name: string; blob: Blob; url: string };
-type State = "idle" | "sending" | "sent" | "not-connected" | "error";
+type State = "idle" | "sending" | "accepted" | "sent" | "not-connected" | "error";
 
 /** Shrinks a photo on the visitor's device to MAX_EDGE px JPEG, so phone photos upload quickly. */
 async function shrink(file: File): Promise<Blob> {
@@ -31,11 +31,21 @@ async function shrink(file: File): Promise<Blob> {
   }
 }
 
+/** One short shake. The CSS keeps it still under reduced motion. */
+function shake(el: Element | null | undefined) {
+  if (!el) return;
+  el.classList.remove("shake");
+  void (el as HTMLElement).offsetWidth; // restart it if it's still running
+  el.classList.add("shake");
+  el.addEventListener("animationend", () => el.classList.remove("shake"), { once: true });
+}
+
 export function QuoteForm() {
   const [shots, setShots] = useState<Shot[]>([]);
   const [state, setState] = useState<State>("idle");
   const [note, setNote] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
+  const sendButton = useRef<HTMLButtonElement>(null);
   const uid = useId();
 
   async function addPhotos(files: FileList | null) {
@@ -73,6 +83,7 @@ export function QuoteForm() {
     if (total > MAX_TOTAL) {
       setState("error");
       setNote("The photos are too large to send together. Remove one or two, or text them instead.");
+      shake(sendButton.current);
       return;
     }
     setState("sending");
@@ -80,20 +91,25 @@ export function QuoteForm() {
     try {
       const res = await fetch("/api/quote", { method: "POST", body: data });
       if (res.ok) {
+        setState("accepted");
+        await new Promise((r) => setTimeout(r, 700)); // the tick, before the thank-you replaces the form
         setState("sent");
         form.reset();
         shots.forEach((s) => URL.revokeObjectURL(s.url));
         setShots([]);
       } else if (res.status === 503) {
         setState("not-connected");
+        shake(sendButton.current);
       } else {
         const body = (await res.json().catch(() => null)) as { error?: string } | null;
         setState("error");
         setNote(body?.error ?? "Something went wrong sending the form.");
+        shake(sendButton.current);
       }
     } catch {
       setState("error");
       setNote("The form couldn't reach us. Check your connection, or call or text instead.");
+      shake(sendButton.current);
     }
   }
 
@@ -109,7 +125,7 @@ export function QuoteForm() {
   const field = "mt-1.5 block w-full min-h-12 border border-rule bg-plaster px-3 py-2 text-[1.0625rem] text-ink placeholder:text-muted focus:border-green";
 
   return (
-    <form onSubmit={submit} className="space-y-5" aria-describedby={`${uid}-req`}>
+    <form onSubmit={submit} onInvalidCapture={(e) => shake((e.target as HTMLElement).parentElement)} className="space-y-5" aria-describedby={`${uid}-req`}>
       <p id={`${uid}-req`} className="text-[0.9375rem] text-muted">
         Fields marked <span aria-hidden="true">*</span>
         <span className="sr-only">required</span> are required. The estimate is free.
@@ -208,8 +224,9 @@ export function QuoteForm() {
       </div>
 
       <div className="flex flex-col gap-3 pt-2 xs:flex-row xs:items-center">
-        <button type="submit" className="btn btn-primary text-[1.0625rem]" disabled={state === "sending"}>
-          {state === "sending" ? "Sending…" : "Send for a free estimate"}
+        <button ref={sendButton} type="submit" className="btn btn-primary min-w-[15rem] text-[1.0625rem]" disabled={state === "sending" || state === "accepted"}>
+          {state === "accepted" && <TickIcon />}
+          {state === "accepted" ? "Sent" : state === "sending" ? "Sending…" : "Send for a free estimate"}
         </button>
       </div>
 

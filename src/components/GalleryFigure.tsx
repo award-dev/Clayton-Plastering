@@ -11,7 +11,7 @@ export const photoCount = (items: GalleryItem[]) => items.reduce((n, i) => n + (
 
 export const itemKey = (i: GalleryItem) => (isPair(i) ? i.caption : i.source);
 
-/** One plate-framed photo, or a before/after pair side by side with Before/During/After badges. */
+/** One plate-framed photo, or a before/after pair (side by side, or one above the other when the photos are wide) with Before/During/After badges. */
 export function GalleryFigure({
   item,
   sizes = "(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 92vw",
@@ -25,18 +25,21 @@ export function GalleryFigure({
   cropOnPhones?: boolean;
 }) {
   if (isPair(item)) {
-    const wide = item.pair[0].src.width > item.pair[0].src.height * 1.1;
+    // Both photos share one frame in their own shape; when the two differ, the squarer one wins.
+    const shape = Math.min(...item.pair.map((p) => p.src.width / p.src.height));
+    const wide = shape > 1.1;
     return (
       <figure className="plate">
-        <div className="grid grid-cols-2 gap-2">
+        <div className={`grid gap-2 ${wide ? "" : "grid-cols-2"}`}>
           {item.pair.map((p, i) => (
             <div key={p.source} className="relative">
               <Image
                 src={p.src}
                 alt={p.alt}
                 priority={priority}
-                sizes={sizes.replace(/(\d+)vw/g, (_, n) => `${Math.round(Number(n) * 0.6)}vw`)}
-                className={`${wide ? "aspect-[4/3]" : "aspect-[4/5]"} h-auto w-full object-cover`}
+                sizes={wide ? sizes : sizes.replace(/(\d+)vw/g, (_, n) => `${Math.round(Number(n) * 0.6)}vw`)}
+                className="h-auto w-full object-cover"
+                style={{ aspectRatio: shape }}
               />
               <span className={`kicker absolute left-2 top-2 px-2 py-1 text-[0.6875rem] ${i === 0 ? "bg-plaster text-ink" : "bg-green text-lime"}`}>
                 {i === 0 ? (p.caption === "During" ? "During" : "Before") : "After"}

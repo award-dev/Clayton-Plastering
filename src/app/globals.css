@@ -93,14 +93,15 @@
     text-transform: uppercase;
   }
 
-  /* Engraved plate frame: thin double rule like an old pattern-book illustration */
+  /* Engraved plate frame: thin double rule like an old pattern-book illustration.
+     The second rule is drawn inside, so the frame's outer edge sits exactly on the page grid. */
   .plate {
     background: var(--color-plaster);
-    padding: 0.5rem;
+    padding: calc(0.5rem + 5px);
     border: 1px solid var(--color-rule);
     box-shadow:
-      0 0 0 4px var(--color-plaster),
-      0 0 0 5px var(--color-rule);
+      inset 0 0 0 4px var(--color-plaster),
+      inset 0 0 0 5px var(--color-rule);
   }
   .plate-caption {
     font-size: 0.9375rem;
@@ -172,6 +173,90 @@
   .link:hover {
     text-decoration-thickness: 2px;
   }
+
+  /* Arrows: a chevron at rest, a full arrow under a mouse, the keyboard or a thumb */
+  .arrow-shaft {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.1s;
+  }
+  .arrow-head {
+    transform: translateX(-6px);
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  a:is(:hover, :focus-visible, :active) .arrow-shaft {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  a:is(:hover, :focus-visible, :active) .arrow-head {
+    transform: none;
+  }
+
+  /* Forms: a field that needs a look, or a send that failed, gives one short shake */
+  .shake {
+    animation: shake 0.35s;
+  }
+  .tick path {
+    stroke-dasharray: 1;
+    animation: tick-draw 0.4s 0.05s both;
+  }
+
+  /* Before/after stack: square and centred, each card behind a little narrower and 12px lower */
+  .stack {
+    position: relative;
+    margin-bottom: 24px;
+    cursor: pointer;
+  }
+  .stack-card {
+    position: relative;
+    transform-origin: 50% 100%;
+    transform: translateY(calc(var(--p) * 12px)) scale(calc(1 - var(--p) * 0.04));
+    z-index: calc(20 - var(--p));
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .stack-card:not(:first-child) {
+    position: absolute;
+    inset: 0;
+  }
+  .stack-card.away {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition:
+      transform 0.28s ease-in,
+      opacity 0.28s ease-in;
+  }
+  .stack-after {
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.65s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .stack-card[data-done] .stack-after {
+    clip-path: inset(0);
+  }
+}
+@keyframes shake {
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+@keyframes tick-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* ---- The run mould: cornice rules draw themselves like a profile pulled through wet plaster ---- */
@@ -219,6 +304,37 @@
   }
 }
 
+/* The homepage headline rises in once, line by line. Padding keeps descenders and italics unclipped. */
+.rise {
+  display: inline-block;
+  vertical-align: top;
+  overflow: clip;
+  padding: 0.06em 0.1em 0.2em;
+  margin: 0 -0.1em -0.26em;
+}
+.rise:first-child {
+  margin-top: -0.06em;
+}
+.rise > span {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise > span {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise:nth-of-type(n + 2) > span {
+    animation-delay: 0.1s;
+  }
+  .rise:nth-of-type(4) > span {
+    animation-delay: 0.2s;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+
 /* Hero plates settle in once (the page's one orchestrated moment, with the cornice run) */
 @media (prefers-reduced-motion: no-preference) {
   .settle {
@@ -230,10 +346,10 @@
 }
 @keyframes settle {
   from {
-    transform: translateY(18px) rotate(calc(var(--tilt, 0deg) * 2.5));
+    transform: translateY(18px);
   }
   to {
-    transform: translateY(0) rotate(var(--tilt, 0deg));
+    transform: translateY(0);
   }
 }
 

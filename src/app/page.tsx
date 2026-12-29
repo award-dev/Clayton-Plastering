@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Ballroom } from "@/components/Ballroom";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { ClosingCta } from "@/components/ClosingCta";
 import { CorniceRule } from "@/components/CorniceRule";
 import { Craft } from "@/components/Craft";
@@ -25,6 +26,7 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Services />
+        <BeforeAfter />
         <Craft />
         <MatchMyWall />
         <Ballroom />

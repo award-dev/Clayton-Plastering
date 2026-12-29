@@ -624,8 +624,17 @@ export const clips: Clip[] = [
   },
 ];
 
-/** A single photo, or a before/after pair shown side by side with one caption. */
-export type GalleryItem = Photo | { pair: [Photo, Photo]; caption: string };
+/** Before and after photos of the same job, with one caption. */
+export type PhotoPair = { pair: [Photo, Photo]; caption: string };
+/** A single photo, or a before/after pair. */
+export type GalleryItem = Photo | PhotoPair;
+
+const ballroomPair: PhotoPair = { pair: [photos.corniceDamaged, photos.corniceRestored], caption: "Park Royal ballroom, 2025: a broken cornice corner, cast and set back in place." };
+const fireplacePair: PhotoPair = { pair: [photos.fireplaceBefore, photos.fireplaceAfter], caption: "A living room wall around the fireplace, replastered." };
+const chimneyPair: PhotoPair = { pair: [photos.chimneyBefore, photos.chimneyAfter], caption: "A chimney, before and after tuckpointing." };
+
+/** The homepage stack: jobs where both photos are square, so neither is cropped. */
+export const stackPairs: PhotoPair[] = [fireplacePair, chimneyPair, ballroomPair];
 
 export type GallerySection = { id: Exclude<Category, "heritage">; title: string; intro: string; items: GalleryItem[] };
 
@@ -636,9 +645,9 @@ export const gallery: GallerySection[] = [
     title: "Plaster",
     intro: "Water damage, fallen ceilings, broken cornices and the ornament that goes back up. Before, during and after.",
     items: [
-      { pair: [photos.corniceDamaged, photos.corniceRestored], caption: "Park Royal ballroom, 2025: a broken cornice corner, cast and set back in place." },
+      ballroomPair,
       { pair: [intake.surroundBefore, intake.surroundAfter], caption: "A fireplace surround, base coat to finish." },
-      { pair: [photos.fireplaceBefore, photos.fireplaceAfter], caption: "A living room wall around the fireplace, replastered." },
+      fireplacePair,
       intake.ceilingDown,
       photos.castOrnament,
       photos.ornamentSet,
@@ -691,7 +700,7 @@ export const gallery: GallerySection[] = [
     title: "Tuckpointing & masonry",
     intro: "Chimneys, brick homes, storefronts, stone and the fireplaces inside.",
     items: [
-      { pair: [photos.chimneyBefore, photos.chimneyAfter], caption: "A chimney, before and after tuckpointing." },
+      chimneyPair,
       intake.chimneyFinished,
       intake.pointingChimney,
       photos.tudorCrew,
