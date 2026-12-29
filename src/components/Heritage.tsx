@@ -49,7 +49,7 @@ export function Heritage() {
           </div>
         </div>
 
-        <figure className="plate lg:order-1 lg:col-span-7" style={{ transform: "rotate(0.6deg)" }}>
+        <figure className="plate lg:order-1 lg:col-span-7">
           <Image src={photos.oldCrew.src} alt={photos.oldCrew.alt} sizes="(min-width: 1024px) 52vw, 92vw" className="h-auto w-full" />
           <figcaption className="plate-caption">
             <span className="plate-no mr-1">Plate IX.</span>
@@ -76,7 +76,7 @@ export function Heritage() {
 
       {/* Before Clayton, and why people still call */}
       <div className="wrap mt-16 grid items-start gap-10 sm:mt-20 lg:grid-cols-12">
-        <figure className="plate lg:col-span-5" style={{ transform: "rotate(-0.8deg)" }}>
+        <figure className="plate lg:col-span-5">
           <Image src={intake.adamsWilliamsonAd.src} alt={intake.adamsWilliamsonAd.alt} sizes="(min-width: 1024px) 36vw, 92vw" className="h-auto w-full" />
           <figcaption className="plate-caption">
             <span className="plate-no mr-1">Plate X.</span>

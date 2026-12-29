@@ -37,7 +37,7 @@ export function Ballroom() {
         <ol className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.photo.source}>
-              <figure className={`plate h-full ${i % 2 === 1 ? "lg:mt-10" : ""}`}>
+              <figure className="plate h-full">
                 <Image src={s.photo.src} alt={s.photo.alt} sizes="(min-width: 1024px) 22vw, 45vw" className="aspect-square h-auto w-full object-cover" />
                 <figcaption className="plate-caption">
                   <span className="plate-no mr-1">{i + 1}.</span>
