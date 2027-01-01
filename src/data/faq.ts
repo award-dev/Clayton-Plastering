@@ -49,6 +49,6 @@ export const faqs: Faq[] = [
   },
   {
     q: "How can I pay?",
-    a: "Cash, check, Venmo, Cash App or Zelle.",
+    a: "Cash, check, Venmo, Cash App, Zelle, or Visa, Mastercard, American Express and Discover.",
   },
 ];

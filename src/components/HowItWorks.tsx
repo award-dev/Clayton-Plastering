@@ -74,7 +74,7 @@ export function HowItWorks() {
           </div>
           <div>
             <h3 className="text-2xl font-semibold">Paying</h3>
-            <p className="mt-3">Cash, check, Venmo, Cash App or Zelle. No prices online: every estimate is free.</p>
+            <p className="mt-3">Cash, check, Venmo, Cash App, Zelle or a major credit card. No prices online: every estimate is free.</p>
             <div className="mt-5 flex flex-wrap gap-2">
               <a href={telHref} className="btn btn-primary">
                 Call {business.phone}

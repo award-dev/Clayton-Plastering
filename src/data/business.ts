@@ -64,7 +64,7 @@ export const business = {
   hoursConfirmed: true,
   emergencyService: false,
   // Source: intake.
-  payment: ["Cash", "Check", "Venmo", "Cash App", "Zelle"],
+  payment: ["Cash", "Check", "Venmo", "Cash App", "Zelle", "Visa", "Mastercard", "American Express", "Discover"],
   // Source: intake ("No prices, ask for a quote"; free estimates: yes).
   freeEstimates: true,
   // Source: intake ("1 year workmanship guarantee").

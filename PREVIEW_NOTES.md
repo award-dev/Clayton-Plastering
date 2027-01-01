@@ -22,7 +22,7 @@ Source: the intake form in the command center, signed off by Sandra. Where it di
 
 - Name and line: Clayton Plastering & Tuckpointing, LLC; "6th generation plasterers serving St. Louis".
 - Hours: Monday to Friday, 9 am to 3 pm. Closed weekends. No emergency or after-hours calls (was Mon–Sat 8–5).
-- Payment: cash, check, Venmo, Cash App, Zelle (the card and PayPal icons from the old site are gone).
+- Payment: cash, check, Venmo, Cash App, Zelle, plus Visa, Mastercard, American Express and Discover (added 1 Jan 2027 at the owner's request; icons in the footer and on the contact page). PayPal is not listed.
 - Insurance: fully insured, with workers' compensation and liability. Guarantee: one year on workmanship. Free estimates, no prices online.
 - Texts OK at (314) 726-6359. Email plasteringandtuckpointing@gmail.com.
 - Service area, Missouri only: Clayton (63105), Richmond Heights, Kirkwood, Webster Groves and Rock Hill, University City (63130), Lindell and the Forest Park area (63112), Ladue (63124), Chesterfield (63005), Sappington (63126), Affton (63123), South City and Tower Grove (63139), Eureka, Washington, Union. The street address is **not** shown, as the client asked.

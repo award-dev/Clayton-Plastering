@@ -206,7 +206,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
                   </span>
                 </li>
               </ol>
-              <p className="mt-6 text-[1rem] text-muted">We take cash, check, Venmo, Cash App or Zelle.</p>
+              <p className="mt-6 text-[1rem] text-muted">We take cash, check, Venmo, Cash App, Zelle and major credit cards.</p>
             </div>
             <nav aria-labelledby="nearby-title" className="lg:col-span-5">
               <h2 id="nearby-title" className="kicker text-sage-ink">

@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { PhoneIcon, TextIcon } from "@/components/Icons";
 import { business, mailHref, smsHref, telHref, TEXT_A_PHOTO } from "@/data/business";
 import { FORM_CONNECTED } from "@/data/site";
+import { PaymentIcons } from "@/components/PaymentIcons";
 
 export const metadata: Metadata = {
   title: "Free Estimate & Contact",
@@ -100,7 +101,8 @@ export default function ContactPage() {
                   <div>
                     <dt className="kicker text-amber">Good to know</dt>
                     <dd className="mt-1">
-                      Free estimates. {business.insurance} {business.workmanshipPromise} We take cash, check, Venmo, Cash App and Zelle.
+                      Free estimates. {business.insurance} {business.workmanshipPromise} We take cash, check, Venmo, Cash App, Zelle and major credit cards.
+                      <PaymentIcons className="mt-3" />
                     </dd>
                   </div>
                 </dl>

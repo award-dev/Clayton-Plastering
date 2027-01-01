@@ -5,6 +5,7 @@ import seal from "@/assets/brand/seal.png";
 import { areaHref, areas } from "@/data/areas";
 import { business, mailHref, telHref, YEAR } from "@/data/business";
 import { serviceHref, servicePages } from "@/data/servicePages";
+import { PaymentIcons } from "@/components/PaymentIcons";
 
 const pages = [
   ["/", "Home"],
@@ -49,6 +50,7 @@ export function SiteFooter() {
             <li className="mt-1">{business.hoursShort}</li>
             <li>Fully insured · Free estimates</li>
           </ul>
+          <PaymentIcons className="mt-4" />
         </div>
         <nav aria-labelledby="footer-services" className="lg:col-span-3">
           <h2 id="footer-services" className="kicker text-amber">
