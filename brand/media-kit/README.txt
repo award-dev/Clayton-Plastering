@@ -9,8 +9,8 @@ About-Us-Copy.txt                  Our story in three lengths, plus key facts.
 Brand-Colors.txt                   The colors in HEX, RGB and CMYK.
 
 Photos in this kit:
-  Plaster/fireplace-surround-1-before.jpg  (1200x1600)
-  Plaster/fireplace-surround-2-new-plaster.jpg  (1200x1600)
+  Plaster/fireplace-surround-1-base-coat.jpg  (1200x1600)
+  Plaster/fireplace-surround-2-finish-coat.jpg  (1200x1600)
   Plaster/fireplace-surround-3-finished.jpg  (1200x1600)
   Plaster/hand-troweled-fireplace-column.jpg  (1200x1600)
   Plaster/ornamental-cornice-before-repair.jpg  (1280x960)

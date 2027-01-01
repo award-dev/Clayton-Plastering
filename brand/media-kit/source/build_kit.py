@@ -87,8 +87,8 @@ def rgb(hx): return tuple(int(hx[i:i + 2], 16) for i in (1, 3, 5))
 # Kit photo library: intake photo -> (folder, new name). Names describe the work, never a street or town.
 LIBRARY = {
     "Plaster": [
-        ("plaster/fireplace-surround-before.jpg", "fireplace-surround-1-before"),
-        ("plaster/fireplace-surround-after.jpg", "fireplace-surround-2-new-plaster"),
+        ("plaster/fireplace-surround-before.jpg", "fireplace-surround-1-base-coat"),
+        ("plaster/fireplace-surround-after.jpg", "fireplace-surround-2-finish-coat"),
         ("plaster/fireplace-surround-finished.jpg", "fireplace-surround-3-finished"),
         ("plaster/troweled-fireplace-column.jpg", "hand-troweled-fireplace-column"),
         ("plaster/cornice-corner-damaged.jpg", "ornamental-cornice-before-repair"),
@@ -239,8 +239,8 @@ def build_html():
   <div class="ba-head"><div class="kicker">Before &amp; after</div><h2>The best ad we have is the wall itself.</h2>
     <p>Sequences like these are the strongest posts we can make. Always show the before, the work, and the finish, in that order.</p></div>
   <div class="ba-row three">
-    <figure>{ph("plaster/fireplace-surround-before.jpg", pos="50% 45%")}<figcaption>Before</figcaption></figure>
-    <figure>{ph("plaster/fireplace-surround-after.jpg", pos="50% 45%")}<figcaption>New plaster</figcaption></figure>
+    <figure>{ph("plaster/fireplace-surround-before.jpg", pos="50% 45%")}<figcaption>Base coat</figcaption></figure>
+    <figure>{ph("plaster/fireplace-surround-after.jpg", pos="50% 45%")}<figcaption>Finish coat</figcaption></figure>
     <figure>{ph("plaster/fireplace-surround-finished.jpg", pos="50% 50%")}<figcaption>Finished</figcaption></figure>
   </div>
   <div class="ba-row two">
@@ -573,10 +573,10 @@ SOCIAL = [  # name, width, height, html body
   <div class="ph" style="flex:1;background-image:url(img/stucco__spanish-stucco-finished.jpg);background-position:50% 38%;border-left:14px solid #e9c77b"></div></div>"""),
     ("clayton-post-fireplace-before-after-1080.png", 1080, 1080, """<div style="width:1080px;height:1080px;background:#eef0ea;padding:60px;display:flex;flex-direction:column">
   <div class="kicker" style="font-size:16px">Plaster repair · Before &amp; after</div>
-  <div style="font-family:Caslon;font-weight:700;color:#1f4a34;font-size:54px;line-height:1.05;margin:10px 0 30px">From stripped to finished.</div>
+  <div style="font-family:Caslon;font-weight:700;color:#1f4a34;font-size:54px;line-height:1.05;margin:10px 0 30px">From base coat to finished.</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1">
-   <div style="display:flex;flex-direction:column"><div class="ph" style="flex:1;background-image:url(img/plaster__fireplace-surround-before.jpg);background-position:50% 45%"></div><div style="font-family:Caslon;font-style:italic;color:#8a6a48;font-size:24px;margin-top:8px">Before</div></div>
-   <div style="display:flex;flex-direction:column"><div class="ph" style="flex:1;background-image:url(img/plaster__fireplace-surround-finished.jpg)"></div><div style="font-family:Caslon;font-style:italic;color:#8a6a48;font-size:24px;margin-top:8px">After</div></div></div>
+   <div style="display:flex;flex-direction:column"><div class="ph" style="flex:1;background-image:url(img/plaster__fireplace-surround-before.jpg);background-position:50% 45%"></div><div style="font-family:Caslon;font-style:italic;color:#8a6a48;font-size:24px;margin-top:8px">Base coat</div></div>
+   <div style="display:flex;flex-direction:column"><div class="ph" style="flex:1;background-image:url(img/plaster__fireplace-surround-finished.jpg)"></div><div style="font-family:Caslon;font-style:italic;color:#8a6a48;font-size:24px;margin-top:8px">Finished</div></div></div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px"><img src="logo/lockup.svg" style="width:330px"><span style="color:#1f4a34;font-size:24px;font-weight:600">(314) 726-6359</span></div></div>"""),
     ("clayton-post-family-history-1080.png", 1080, 1080, """<div style="width:1080px;height:1080px;background:#e9e2d6;padding:60px;display:flex;flex-direction:column">
   <div class="kicker sepia" style="font-size:16px">Our family story</div>
