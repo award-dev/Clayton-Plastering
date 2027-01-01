@@ -17,7 +17,8 @@ const fs = require("fs");
     for (const path of pages) {
       const page = await browser.newPage({ viewport: vp });
       await page.goto(base + path, { waitUntil: "networkidle" });
-      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } window.scrollTo(0, 0); });
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 40)); } window.scrollTo({ top: 0, behavior: "instant" }); });
+      // The site scrolls smoothly; jump instantly so axe never scans mid-glide with content under the sticky header.
       await page.addScriptTag({ content: axeSrc });
       const res = await page.evaluate(async () =>
         await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } }),
