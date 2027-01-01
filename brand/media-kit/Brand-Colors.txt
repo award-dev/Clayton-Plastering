@@ -1,0 +1,14 @@
+CLAYTON PLASTERING & TUCKPOINTING: BRAND COLORS
+
+Clayton Green  #1F4A34   RGB  31  74  52   CMYK  58   0  30  71   Primary. Headlines, buttons, the lockup lettering.
+Deep Green     #163828   RGB  22  56  40   CMYK  61   0  29  78   Dark backgrounds, footers, the back of the card.
+Limewash       #EEF0EA   RGB 238 240 234   CMYK   1   0   3   6   Page background. Warm off-white, like fresh lime plaster.
+Plaster White  #F8F9F5   RGB 248 249 245   CMYK   0   0   2   2   Cards and panels on Limewash.
+Mortar Ink     #2B2620   RGB  43  38  32   CMYK   0  12  26  83   Body text. Softer than black.
+Sepia          #8A6A48   RGB 138 106  72   CMYK   0  23  48  46   Heritage: the family story and old photos.
+Sepia Wash     #E9E2D6   RGB 233 226 214   CMYK   0   3   8   9   Background for heritage panels.
+Brass          #E9C77B   RGB 233 199 123   CMYK   0  15  47   9   Small labels on dark green only. Never for body text.
+Sage           #7F978C   RGB 127 151 140   CMYK  16   0   7  41   Quiet accents, rules and icons.
+
+CMYK is a starting point: ask the printer for a proof matched to the HEX color.
+Fonts: Libre Caslon Text (headlines), Instrument Sans (everything else). Both free on Google Fonts.
