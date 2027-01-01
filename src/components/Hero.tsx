@@ -17,8 +17,25 @@ export function Hero() {
           <p className="kicker text-sage-ink">
             Plaster · Tuckpointing · Masonry · Stucco <span className="text-muted">— St. Louis, MO</span>
           </p>
-          <h1 id="hero-title" className="mt-3 text-[2.625rem] sm:mt-4 font-semibold text-ink xs:text-[3.25rem] sm:text-6xl lg:text-[3.75rem] xl:text-[4.25rem]">
-            Six generations of St.&nbsp;Louis <em className="font-medium text-green">plaster.</em>
+          <h1 id="hero-title" className="mt-3 text-[2.625rem] sm:mt-4 font-semibold text-ink xs:text-[3.25rem] sm:text-6xl lg:text-[3.125rem] xl:text-[3.75rem]">
+            {/* Phones: three lines, "plaster." on its own. Tablets and up: two even lines. */}
+            <span className="rise">
+              <span>Six generations</span>
+            </span>{" "}
+            <br className="lg:hidden" />
+            <span className="rise">
+              <span>of</span>
+            </span>{" "}
+            <br className="hidden lg:block" />
+            <span className="rise">
+              <span>St.&nbsp;Louis</span>
+            </span>{" "}
+            <br className="sm:hidden" />
+            <span className="rise">
+              <span>
+                <em className="font-medium text-green">plaster.</em>
+              </span>
+            </span>
           </h1>
           <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink sm:mt-5 sm:text-[1.1875rem]">
             The hole the plumber left. The brick that needs pointing. The cornice your house was built with. We fix all of it, and this
@@ -70,13 +87,14 @@ export function Hero() {
         </div>
 
         {/* Then / now plates */}
-        <div className="relative lg:col-span-6">
-          <div className="grid grid-cols-12 items-start gap-3 sm:gap-5">
-            <figure className="plate settle col-span-7 mt-10 [--tilt:-1.2deg] sm:mt-16 lg:col-span-7" style={{ transform: "rotate(-1.2deg)" }}>
+        <div className="relative lg:col-span-6 lg:self-center">
+          {/* Widths follow each photo's own shape, so both photos come out the same height */}
+          <div className="flex gap-3 sm:gap-5">
+            <figure className="plate settle min-w-0 basis-0" style={{ flexGrow: photos.oldCrew.src.width / photos.oldCrew.src.height }}>
               <Image
                 src={photos.oldCrew.src}
                 alt={photos.oldCrew.alt}
-                sizes="(min-width: 1024px) 26vw, 55vw"
+                sizes="(min-width: 1024px) 26vw, 60vw"
                 className="h-auto w-full"
                
               />
@@ -84,12 +102,12 @@ export function Hero() {
                 <span className="plate-no">Then.</span> Our family&rsquo;s plastering crew, white clothes and all.
               </figcaption>
             </figure>
-            <figure className="plate settle settle-2 col-span-5 lg:col-span-5">
+            <figure className="plate settle settle-2 min-w-0 basis-0" style={{ flexGrow: 1 }}>
               <Image
                 src={photos.corniceRestored.src}
                 alt={photos.corniceRestored.alt}
-                sizes="(min-width: 1024px) 20vw, 40vw"
-                className="aspect-[4/5] h-auto w-full object-cover"
+                sizes="(min-width: 1024px) 15vw, 32vw"
+                className="aspect-square h-auto w-full object-cover"
                 priority
                
               />

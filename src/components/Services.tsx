@@ -7,21 +7,6 @@ import { services, type Service } from "@/data/services";
 import { ArrowIcon } from "./Icons";
 
 function PlateImage({ s }: { s: Service }) {
-  if (s.pair) {
-    const [before, after] = s.pair;
-    return (
-      <div className="grid grid-cols-2 gap-2">
-        {[before, after].map((p, i) => (
-          <figure key={p.source} className="relative">
-            <Image src={p.src} alt={p.alt} sizes="(min-width: 1024px) 18vw, 45vw" className="aspect-square h-auto w-full object-cover" />
-            <figcaption className={`kicker absolute left-2 top-2 px-2 py-1 text-[0.6875rem] ${i === 0 ? "bg-plaster text-ink" : "bg-green text-lime"}`}>
-              {p.caption}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    );
-  }
   return (
     <Image src={s.photo.src} alt={s.photo.alt} sizes="(min-width: 1024px) 36vw, 92vw" className="aspect-[4/3] h-auto w-full object-cover" />
   );
@@ -47,8 +32,8 @@ export function Services() {
         </div>
 
         <ol className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:mt-16">
-          {services.map((s, i) => (
-            <li key={s.id} id={s.id} className={`flex flex-col ${i % 2 === 1 ? "md:mt-20" : ""}`}>
+          {services.map((s) => (
+            <li key={s.id} id={s.id} className="flex flex-col">
               <div className="plate">
                 <PlateImage s={s} />
               </div>

@@ -13,8 +13,6 @@ export type Service = {
   body: string;
   includes: string[];
   photo: Photo;
-  /** Optional before/after pair shown instead of the single photo. */
-  pair?: [Photo, Photo];
 };
 
 export const services: Service[] = [
@@ -26,7 +24,6 @@ export const services: Service[] = [
     body: "We repair old plaster so the patch doesn't announce itself, matching whatever texture the house already has: smooth, sand, swirl or heavy knife. One crack or whole rooms.",
     includes: ["Water-damaged plaster", "Cracks, holes and sagging ceilings", "Texture matching", "Historic plaster restoration and preservation"],
     photo: photos.fireplaceAfter,
-    pair: [photos.fireplaceBefore, photos.fireplaceAfter],
   },
   {
     plate: "II",
@@ -45,7 +42,6 @@ export const services: Service[] = [
     body: "Worn mortar joints ground out and repointed on brick homes, chimneys and commercial buildings, before water gets in behind the brick.",
     includes: ["Brick homes and buildings", "Chimneys", "Stone foundations", "Porches and garden walls"],
     photo: photos.chimneyAfter,
-    pair: [photos.chimneyBefore, photos.chimneyAfter],
   },
   {
     plate: "IV",
