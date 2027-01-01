@@ -19,13 +19,21 @@ export default function Privacy() {
       <h2>What this site collects</h2>
       <p>
         The estimate form on the Contact page sends us what you type into it (your name, phone number, email, the address of the job and a description)
-        and any photos you add. It&rsquo;s delivered to us by email through an email delivery service, which handles it only to deliver it. If you call,
+        and any photos you add. It&rsquo;s delivered to us by email through an email delivery service, which handles it only to deliver it. A copy, without the photos, is also kept
+        in a secure online inbox run by our website provider, so requests don&rsquo;t get lost; only we can read it. If you call,
         text or email us using the links on this site, your phone carrier or email provider delivers that message to us directly, and we receive
         whatever you choose to send.
       </p>
       <p>
         The &ldquo;Match my wall&rdquo; tool runs entirely in your browser. It writes a draft text message for you; nothing is sent until you choose to send it from
         your own phone.
+      </p>
+      <p>
+        Like any website, our hosting provider keeps short-lived technical logs (such as IP address, browser and the page requested) to run the site and
+        keep it secure.
+      </p>
+      <p>
+        We don&rsquo;t take payments on this website and never ask for card or bank details here. The payment logos show how you can pay us for a job.
       </p>
       <h2>How we use it</h2>
       <ul>
@@ -43,6 +51,21 @@ export default function Privacy() {
       <p>
         Links to Facebook, Google and BBB.org take you to those sites, which have their own privacy policies.
       </p>
+      <h2>How long we keep it, and keeping it safe</h2>
+      <p>
+        We keep estimate requests and job records for as long as we need them for the work, warranty, tax and legal reasons, then delete them. Information
+        is stored with reputable providers that protect it with encryption and access controls. No system is perfectly secure, so please don&rsquo;t send
+        anything sensitive, like card or Social Security numbers, through the form.
+      </p>
+      <h2>Your choices</h2>
+      <p>
+        You can ask us what information we have about you, ask us to correct it, or ask us to delete it, and we&rsquo;ll do so unless we need to keep it for a
+        job or the law. Just call or email us.
+      </p>
+      <h2>Children</h2>
+      <p>This site is for adults arranging work on their property. We don&rsquo;t knowingly collect information from children under 13.</p>
+      <h2>Changes to this policy</h2>
+      <p>If we change this policy, we&rsquo;ll update it here and change the date at the top.</p>
       <h2>Contact</h2>
       <p>
         Questions about your information: <a href={telHref}>{business.phone}</a> or <a href={mailHref}>{business.email}</a>.

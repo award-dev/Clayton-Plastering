@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 import { LegalPage } from "@/components/LegalPage";
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of Use" updated="December 23, 2026">
-      <p>By using this website you agree to these terms. Effective date: December 23, 2026.</p>
+    <LegalPage title="Terms of Use" updated="January 1, 2027">
+      <p>By using this website you agree to these terms. Effective date: January 1, 2027.</p>
       <h2>Information on this site</h2>
       <p>
         We try to keep what&rsquo;s here accurate, but it&rsquo;s general information, not a quote. Every job is priced after we see it. Photos show past work
@@ -27,8 +28,24 @@ export default function Terms() {
       </p>
       <h2>Photos and content</h2>
       <p>Photos and text on this site belong to {business.legalName}. Please don&rsquo;t reuse them without asking.</p>
+      <h2>Trademarks</h2>
+      <p>
+        Venmo, Cash App, Zelle, Visa, Mastercard, American Express and Discover names and logos belong to their owners. They&rsquo;re shown only to say how
+        you can pay us; it doesn&rsquo;t mean those companies endorse us.
+      </p>
       <h2>Links</h2>
       <p>Links to other sites (Facebook, Google, BBB.org) are for convenience. We don&rsquo;t control those sites.</p>
+      <h2>No warranty on the website</h2>
+      <p>
+        The website is provided as it is. To the extent the law allows, we aren&rsquo;t liable for losses from using it or relying on its general
+        information. This doesn&rsquo;t change the guarantee on our workmanship, which is set out in your estimate or agreement.
+      </p>
+      <h2>Privacy</h2>
+      <p>
+        How we handle what you send us is explained in our <Link href="/privacy">Privacy Policy</Link>.
+      </p>
+      <h2>Changes</h2>
+      <p>We may update these terms. The date at the top shows when they last changed.</p>
       <h2>Governing law</h2>
       <p>These terms are governed by the laws of the State of Missouri.</p>
       <h2>Contact</h2>
