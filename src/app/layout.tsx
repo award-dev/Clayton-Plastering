@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 
 import { areaPlaces, areas } from "@/data/areas";
 import { business } from "@/data/business";
 import { servicePages, serviceHref } from "@/data/servicePages";
-import { absolute, BUSINESS_ID, INDEXABLE, SITE_URL } from "@/data/site";
+import { absolute, BUSINESS_ID, GTM_ID, INDEXABLE, SITE_URL } from "@/data/site";
 
 import "./globals.css";
 
@@ -100,6 +101,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        {INDEXABLE && GTM_ID && (
+          // Google Tag Manager. afterInteractive: it loads once the page is already usable, so it never delays it.
+          <Script id="gtm" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+          </Script>
+        )}
       </body>
     </html>
   );

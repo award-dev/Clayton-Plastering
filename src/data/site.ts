@@ -19,3 +19,6 @@ export const BUSINESS_ID = `${SITE_URL}/#business`;
 export const CONTENT_UPDATED = "2026-12-23";
 
 export const absolute = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+
+/** Google Tag Manager container (analytics). Loaded on the live site only, after the page is interactive. */
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-TP88S2Z2";

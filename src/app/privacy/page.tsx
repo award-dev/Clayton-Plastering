@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 23, 2026">
+    <LegalPage title="Privacy Policy" updated="January 1, 2027">
       <p>
-        This policy explains what information {business.legalName} (&ldquo;we&rdquo;) collects through this website and what we do with it. Effective date: December 23,
-        2026.
+        This policy explains what information {business.legalName} (&ldquo;we&rdquo;) collects through this website and what we do with it. Effective date: January 1,
+        2027.
       </p>
       <h2>What this site collects</h2>
       <p>
@@ -39,7 +39,7 @@ export default function Privacy() {
         for marketing purposes. Reply STOP to any text from us to stop receiving texts.
       </p>
       <h2>Cookies and tracking</h2>
-      <p>This site doesn&rsquo;t use analytics, advertising pixels, session recording or chat widgets, and doesn&rsquo;t set tracking cookies.</p>
+      <p>We use Google Analytics, through Google Tag Manager, to count visits and see which pages people find useful. It sets cookies and collects things like the pages you view, how you got here, your general location (city level) and your device and browser. We don&rsquo;t use it to identify you, and we don&rsquo;t sell this information. You can opt out with Google&rsquo;s browser add-on at tools.google.com/dlpage/gaoptout, or by blocking cookies in your browser. This site doesn&rsquo;t use advertising pixels, session recording or chat widgets.</p>
       <p>
         Links to Facebook, Google and BBB.org take you to those sites, which have their own privacy policies.
       </p>
